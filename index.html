@@ -29,6 +29,8 @@
         .badge.vip { background: rgba(245, 185, 66, 0.15); color: var(--gold); border-color: rgba(245, 185, 66, 0.4); }
         .badge.owner { background: linear-gradient(135deg, rgba(245, 185, 66, 0.25), rgba(255, 149, 0, 0.25)); color: var(--gold); border-color: var(--gold); box-shadow: 0 0 12px rgba(245, 185, 66, 0.25); }
         
+        .tag-pill { display: inline-block; background: rgba(0, 210, 106, 0.14); color: var(--green); border: 1px solid rgba(0, 210, 106, 0.35); padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; margin-left: 4px; vertical-align: middle; }
+        
         .card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 14px; border: 1px solid var(--border); }
         .card-gold { border-color: rgba(245, 185, 66, 0.4); background: linear-gradient(180deg, rgba(245, 185, 66, 0.08) 0%, var(--card) 100%); }
         .card-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; color: var(--text); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -41,7 +43,7 @@
         .stat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
         
         p { font-size: 14px; line-height: 1.5; color: #d0d7de; margin-bottom: 10px; }
-        .list-item { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; color: #d0d7de; display: flex; align-items: center; gap: 8px; }
+        .list-item { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; color: #d0d7de; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
         .list-item:last-child { border-bottom: none; }
         
         .btn { display: block; width: 100%; background: var(--green); color: #000; text-align: center; padding: 13px; border-radius: 12px; font-weight: 800; text-decoration: none; font-size: 14px; margin-top: 10px; border: none; cursor: pointer; }
@@ -77,6 +79,11 @@
         .rank-num { font-weight: 800; width: 32px; color: var(--gold); }
         .rank-pts { font-weight: 800; color: var(--green); }
 
+        .tag-shop-item { background: var(--card-light); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+        .tag-shop-item.custom { border-color: rgba(245, 185, 66, 0.45); background: linear-gradient(90deg, rgba(245, 185, 66, 0.08), var(--card-light)); }
+        .dur-btn { background: var(--card-light); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+        .dur-btn.selected { border-color: var(--green); background: rgba(0, 210, 106, 0.1); }
+
         .avatar-circle { width: 54px; height: 54px; border-radius: 50%; background: var(--card-light); border: 2px solid var(--green); object-fit: cover; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: var(--green); overflow: hidden; flex-shrink: 0; }
         @keyframes pulseLogo { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.07); opacity: 0.85; } }
         .loader-logo { animation: pulseLogo 1.5s infinite ease-in-out; margin-bottom: 14px; }
@@ -111,7 +118,7 @@
                 <p style="font-size: 12px; color: var(--muted); margin-bottom: 12px;">Заполни карточку участника для прохождения Face Control и участия в рейтинге.</p>
                 <input type="text" id="reg-name" class="input" placeholder="Клубное имя (Имя и Фамилия)">
                 <input type="text" id="reg-nick" class="input" placeholder="Внешний никнейм (логин для входа)">
-                <input type="text" id="reg-squad" class="input" placeholder="Номер отряда (например: 2 отряд)">
+                <input type="text" id="reg-squad" class="input" placeholder="Номер отряда (например: 2 или Вожатый)">
                 <input type="password" id="reg-pass" class="input" placeholder="Придумай пароль (например: 1234)">
                 <button class="btn" onclick="registerUser()">Создать аккаунт</button>
             </div>
@@ -135,13 +142,33 @@
             <input type="text" id="edit-name" class="input" placeholder="Имя и Фамилия">
             <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Внешний никнейм</label>
             <input type="text" id="edit-nick" class="input" placeholder="Никнейм">
-            <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Отряд</label>
-            <input type="text" id="edit-squad" class="input" placeholder="Номер отряда">
+            <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Отряд или статус (цифра или Вожатый)</label>
+            <input type="text" id="edit-squad" class="input" placeholder="Например: 2 или Вожатый">
             <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Ссылка на аватарку (URL картинки)</label>
             <input type="text" id="edit-avatar" class="input" placeholder="https://... (оставьте пустым для инициала)">
             <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Новый пароль (если хотите сменить)</label>
             <input type="password" id="edit-pass" class="input" placeholder="Оставьте пустым, чтобы не менять">
             <button class="btn" onclick="saveProfileChanges()">Сохранить изменения</button>
+        </div>
+    </div>
+    <div id="tag-buy-overlay" class="overlay" onclick="if(event.target===this) closeTagModal()">
+        <div class="modal-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <div id="tb-title" style="font-size: 18px; font-weight: 800; color: var(--gold);">Покупка тега</div>
+                <div onclick="closeTagModal()" style="font-size: 20px; color: var(--muted); cursor: pointer; padding: 0 6px;">✕</div>
+            </div>
+
+            <div id="tb-custom-wrap" style="display:none; margin-bottom:10px;">
+                <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Введи свой кастомный тег (до 16 символов)</label>
+                <input type="text" id="tb-custom-input" class="input" maxlength="16" placeholder="Например: КОРОЛЬ СТОЛА">
+            </div>
+
+            <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">1. Выбери срок действия тега:</div>
+            <div id="tb-durations-list"></div>
+
+            <div style="font-size:12px; color:var(--muted); margin:12px 0 8px;">2. Выбери способ оплаты:</div>
+            <button class="btn" id="tb-btn-points" onclick="confirmBuyTag('points')">Оплатить очками рейтинга</button>
+            <button class="btn btn-gold" id="tb-btn-debt" onclick="confirmBuyTag('debt')">Взять за чайные пакетики (в долг клубу)</button>
         </div>
     </div>
 
@@ -156,7 +183,7 @@
                 <div style="font-size: 11px; color: var(--muted); text-transform: uppercase;">Причина блокировки:</div>
                 <div id="ban-reason-text" style="font-size: 14px; font-weight: 700; color: #fff; margin-top: 4px;">—</div>
             </div>
-            <p style="font-size: 13px; color: var(--muted);">Согласно п. 5.5 Положения, разблокировка возможна только при внесении компенсации за материальный и моральный ущерб Администрации (от <b>65 чайных пакетиков</b>) по решению Владельца.</p>
+            <p style="font-size: 13px; color: var(--muted);">Согласно <span class="rule-p55">п. 5.5</span> Положения, разблокировка возможна только при внесении компенсации за материальный и моральный ущерб Администрации (от <b>65 чайных пакетиков</b>) по решению Владельца.</p>
             <button class="btn btn-outline" style="margin-top:14px;" onclick="logoutUser()">Выйти из аккаунта</button>
         </div>
     </div>
@@ -169,9 +196,9 @@
             <div style="font-size: 20px; font-weight: 900; color: var(--gold); margin-bottom: 8px;">ПОЗДРАВЛЯЕМ</div>
             <p style="color: #fff; font-weight: 700; font-size: 15px;">Вам присвоен статус V.I.P. клиент</p>
             <div style="background: rgba(245,185,66,0.12); padding: 14px; border-radius: 12px; margin: 14px 0; text-align: left; font-size: 13px; line-height: 1.5;">
-                <b style="color: var(--gold);">Ваши привилегии (Раздел 4):</b><br>
+                <b style="color: var(--gold);">Ваши привилегии (<span class="rule-r4">Раздел 4</span>):</b><br>
                 • Предварительное бронирование места за столом;<br>
-                • Бесплатный вход на закрытые и спец. игры (п. 7.2);<br>
+                • Бесплатный вход на закрытые и спец. игры (<span class="rule-p72">п. 7.2</span>);<br>
                 • Приоритетное (внеочередное) обслуживание.
             </div>
             <button class="btn btn-gold" onclick="closeVipModal()">Перейти в терминал</button>
@@ -253,20 +280,26 @@
             <div class="card-title">
                 <span class="title-with-icon">
                     <svg class="icon-svg" style="color:var(--green);" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                    <span>Допуск на игру</span>
+                    <span>Допуск на игру (<span class="rule-p22">п. 2.2</span>)</span>
                 </span>
             </div>
             <div class="list-item">
-                <svg class="icon-svg" style="color:var(--green);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Регистрация в терминале <b>X club</b> (по возможности)</span>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <svg class="icon-svg" style="color:var(--green);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Регистрация в терминале <b>X club</b></span>
+                </div>
             </div>
             <div class="list-item">
-                <svg class="icon-svg" style="color:var(--green);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Прохождение <b>Face Control</b></span>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <svg class="icon-svg" style="color:var(--green);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Прохождение <b>Face Control</b></span>
+                </div>
             </div>
             <div class="list-item">
-                <svg class="icon-svg" style="color:var(--green);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Соблюдение регламента и Положения</span>
+                <div style="display:flex; align-items:center; gap:8px;">
+                    <svg class="icon-svg" style="color:var(--green);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Соблюдение регламента и Положения</span>
+                </div>
             </div>
         </div>
     </div>
@@ -312,7 +345,7 @@
         <div class="card">
             <div class="card-title">
                 <span class="title-with-icon">
-                    <svg class="icon-svg" style="color:var(--gold);" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                    <svg class="icon-svg" style="color:var(--gold);" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
                     <span>Таблица лидеров X club</span>
                 </span>
             </div>
@@ -332,19 +365,19 @@
                 </span>
             </div>
             <p style="font-size: 13px;">Официальное Положение о проведении игр, комбинации и новости клуба:</p>
-            <button class="btn" onclick="openExternalUrl('https://github.com/Kaiza178/x-club-app/blob/main/X%20club%20Rules%20(Official%20style)%20New%20bot%20new.pdf')">Открыть файл с правилами</button>
-            <button class="btn btn-outline" onclick="openTgChannel('https://t.me/X_club_Official')">Telegram-канал X club</button>
+            <button class="btn" onclick="openExternalUrl('https://google.com')">Открыть файл с правилами (PDF)</button>
+            <button class="btn btn-outline" onclick="openTgChannel('https://t.me')">Telegram-канал @X_club_Official</button>
         </div>
 
         <div class="card">
             <div class="card-title">
                 <span class="title-with-icon">
                     <svg class="icon-svg" style="color:var(--gold);" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                    <span>Привилегии V.I.P.</span>
+                    <span>Привилегии V.I.P. (<span class="rule-r4">Раздел 4</span>)</span>
                 </span>
             </div>
             <div class="list-item"><span>• <b>Бронирование места</b> за игровым столом до старта.</span></div>
-            <div class="list-item"><span>• <b>Бесплатный вход</b> на закрытые и спец. игры (п. 7.2).</span></div>
+            <div class="list-item"><span>• <b>Бесплатный вход</b> на закрытые и спец. игры (<span class="rule-p72">п. 7.2</span>).</span></div>
             <div class="list-item"><span>• <b>Приоритетное обслуживание</b> без очереди.</span></div>
             <div class="list-item" style="color: var(--muted); font-size: 12px;"><span>Нажмите на свой статус в правом верхнем углу экрана, чтобы проверить срок действия или условия продления.</span></div>
         </div>
@@ -356,8 +389,8 @@
                     <span>Face Control и Чёрный список</span>
                 </span>
             </div>
-            <div class="list-item"><span>• <b>Face Control (п. 6.2):</b> Администрация вправе отказать во входе без объяснения причин.</span></div>
-            <div class="list-item"><span>• <b>Чёрный список (п. 8.3):</b> Выход из бана возможен только после компенсации ущерба Администрации (от <b>65 чайных пакетиков</b>).</span></div>
+            <div class="list-item"><span>• <b>Face Control (<span class="rule-p51">п. 5.1</span>):</b> Администрация вправе отказать во входе без объяснения причин.</span></div>
+            <div class="list-item"><span>• <b>Чёрный список (<span class="rule-p55">п. 5.5</span>):</b> Выход из бана возможен только после компенсации ущерба Администрации (от <b>65 чайных пакетиков</b>).</span></div>
         </div>
     </div>
     <!-- 5. ПРОФИЛЬ -->
@@ -366,7 +399,10 @@
             <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border);">
                 <div id="prof-avatar" class="avatar-circle">X</div>
                 <div>
-                    <div style="font-size: 17px; font-weight: 800;" id="prof-name-top">—</div>
+                    <div style="font-size: 17px; font-weight: 800; display:flex; align-items:center; flex-wrap:wrap; gap:4px;">
+                        <span id="prof-name-top">—</span>
+                        <span id="prof-tag-badge" class="tag-pill" style="display:none;"></span>
+                    </div>
                     <div style="font-size: 13px; color: var(--green);" id="prof-nick-top">@—</div>
                     <span id="prof-owner-badge" style="display: none; color: var(--gold); font-size: 11px; font-weight: 800; margin-top: 3px;">ВЛАДЕЛЕЦ КЛУБА</span>
                 </div>
@@ -377,7 +413,20 @@
             <div class="list-item"><b>Отряд:</b> <span id="prof-squad">—</span></div>
             <div class="list-item"><b>Статус:</b> <span id="prof-status" style="color: var(--green); font-weight: 700;">—</span></div>
             <div class="list-item" id="prof-vip-timer-wrap" style="display: none;"><b>V.I.P. действует:</b> <span id="prof-vip-until" style="color: var(--gold); font-weight: 700;">—</span></div>
+            <div class="list-item" id="prof-tag-timer-wrap" style="display: none;"><b>Клубный тег:</b> <span id="prof-tag-until" style="color: var(--green); font-weight: 700;">—</span></div>
+            <div class="list-item"><b>Задолженность клубу:</b> <span id="prof-debt" style="color: var(--green); font-weight: 800;">0 чайных пакетиков</span></div>
             <div class="list-item"><b>ID аккаунта:</b> <span id="prof-id" style="color: var(--muted);">—</span></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <span class="title-with-icon">
+                    <svg class="icon-svg" style="color:var(--gold);" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                    <span>Магазин клубных тегов</span>
+                </span>
+            </div>
+            <p style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">Нажми на понравившийся тег или создай свой кастомный, чтобы выбрать срок и способ оплаты (очки рейтинга или чайные пакетики в долг).</p>
+            <div id="tag-shop-list"></div>
         </div>
 
         <button class="btn" onclick="openEditProfile()">Редактировать профиль</button>
@@ -448,7 +497,7 @@
                 <span>Главная</span>
             </div>
             <div class="tab" id="nav-tourn" onclick="switchTab('tournament', this)">
-                <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
                 <span>Турниры</span>
             </div>
             <div class="tab" id="nav-rating" onclick="switchTab('rating', this)">
@@ -473,12 +522,53 @@
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwMphAD9srGIetdrrT-5fuhH4-vysI1mTozFZAYfBm501OnqUy2181oU9lXVvko2BBzkQ/exec";
         const OWNER_ID = "5867953216";
 
+        // Удобная настройка номеров пунктов правил (меняй здесь — обновится везде)
+        const RULE_REFS = {
+            p22: "п. 2.2",
+            r4:  "Раздел 4",
+            p51: "п. 5.1",
+            p55: "п. 5.5",
+            p72: "п. 7.2"
+        };
+
+        // Каталог тегов и тарифов (часы: 72 = 3 дня, 168 = неделя, -1 = до 2 августа, 0 = навсегда)
+        const TAG_CATALOG = [
+            { id: "shark", name: "АКУЛА СТОЛА", custom: false },
+            { id: "bluff", name: "БЛЕФ-МАСТЕР", custom: false },
+            { id: "allin", name: "ОЛЛ-ИН", custom: false },
+            { id: "cold",  name: "ХОЛОДНЫЙ РАСЧЁТ", custom: false },
+            { id: "leg",   name: "ЛЕГЕНДА X", custom: false },
+            { id: "cust",  name: "СВОЙ КАСТОМНЫЙ ТЕГ", custom: true }
+        ];
+
+        const TAG_DURATIONS = [
+            { label: "На 3 дня", hours: 72, pts: 15, tea: 10 },
+            { label: "На 7 дней (неделя)", hours: 168, pts: 30, tea: 20 },
+            { label: "До конца смены (до 2 августа)", hours: -1, pts: 50, tea: 35 },
+            { label: "Навсегда (∞)", hours: 0, pts: 100, tea: 65 }
+        ];
+
         const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : {
             expand: () => {},
             showAlert: (msg) => alert(msg),
             initDataUnsafe: {}
         };
         tg.expand();
+
+        function applyRuleRefs() {
+            Object.keys(RULE_REFS).forEach(key => {
+                document.querySelectorAll('.rule-' + key).forEach(el => {
+                    el.innerText = RULE_REFS[key];
+                });
+            });
+        }
+        applyRuleRefs();
+
+        function formatSquad(val) {
+            const clean = val.trim();
+            if (/^\d+$/.test(clean)) return clean + " отряд";
+            return clean;
+        }
 
         function getTelegramUser() {
             if (tg.initDataUnsafe && tg.initDataUnsafe.user) return tg.initDataUnsafe.user;
@@ -502,6 +592,8 @@
 
         let appData = null;
         let currentTournMode = "ACTIVE";
+        let selectedTagItem = null;
+        let selectedDurIdx = 0;
 
         function switchTab(tabId, el) {
             document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -541,7 +633,7 @@
         async function saveProfileChanges() {
             const name = document.getElementById('edit-name').value.trim();
             const nick = document.getElementById('edit-nick').value.trim();
-            const squad = document.getElementById('edit-squad').value.trim();
+            const squad = formatSquad(document.getElementById('edit-squad').value);
             const avatar = document.getElementById('edit-avatar').value.trim();
             const pass = document.getElementById('edit-pass').value.trim();
 
@@ -551,6 +643,101 @@
             document.getElementById('loader').classList.add('show');
             try {
                 const url = `${SCRIPT_URL}?action=edit_profile&acc_id=${currentAccId}&name=${encodeURIComponent(name)}&nickname=${encodeURIComponent(nick)}&squad=${encodeURIComponent(squad)}&avatar=${encodeURIComponent(avatar)}&password=${encodeURIComponent(pass)}`;
+                await fetch(url, { mode: "no-cors" });
+            } catch (e) {}
+
+            setTimeout(() => {
+                loadData();
+            }, 1500);
+        }
+        function renderTagShop() {
+            const listEl = document.getElementById('tag-shop-list');
+            if (!listEl) return;
+            listEl.innerHTML = "";
+            TAG_CATALOG.forEach(item => {
+                listEl.innerHTML += `
+                    <div class="tag-shop-item ${item.custom ? 'custom' : ''}" onclick="openTagModal('${item.id}')">
+                        <div>
+                            <b style="color:${item.custom ? 'var(--gold)' : 'var(--text)'};">${item.custom ? 'Свой кастомный тег' : '[' + item.name + ']'}</b><br>
+                            <span style="font-size:11px; color:var(--muted);">${item.custom ? 'Любая надпись до 16 символов' : 'Готовый статус-тег у ника'}</span>
+                        </div>
+                        <span style="font-size:12px; font-weight:800; color:var(--green);">Выбрать</span>
+                    </div>
+                `;
+            });
+        }
+        renderTagShop();
+
+        function openTagModal(id) {
+            selectedTagItem = TAG_CATALOG.find(x => x.id === id);
+            if (!selectedTagItem) return;
+            selectedDurIdx = 0;
+
+            document.getElementById('tb-title').innerText = selectedTagItem.custom ? "Кастомный тег" : `Тег [${selectedTagItem.name}]`;
+            document.getElementById('tb-custom-wrap').style.display = selectedTagItem.custom ? "block" : "none";
+            document.getElementById('tb-custom-input').value = "";
+
+            renderTagDurations();
+            document.getElementById('tag-buy-overlay').classList.add('show');
+        }
+
+        function closeTagModal() {
+            document.getElementById('tag-buy-overlay').classList.remove('show');
+        }
+
+        function renderTagDurations() {
+            const box = document.getElementById('tb-durations-list');
+            box.innerHTML = "";
+            const mult = selectedTagItem && selectedTagItem.custom ? 1.5 : 1;
+
+            TAG_DURATIONS.forEach((d, idx) => {
+                const ptsCost = Math.round(d.pts * mult);
+                const teaCost = Math.round(d.tea * mult);
+                const isSel = idx === selectedDurIdx;
+                box.innerHTML += `
+                    <div class="dur-btn ${isSel ? 'selected' : ''}" onclick="selectTagDur(${idx})">
+                        <span style="font-size:13px; font-weight:700;">${d.label}</span>
+                        <span style="font-size:11px; color:var(--gold); font-weight:700;">${ptsCost} очк. / ${teaCost} пак.</span>
+                    </div>
+                `;
+            });
+
+            const cur = TAG_DURATIONS[selectedDurIdx];
+            const ptsFinal = Math.round(cur.pts * mult);
+            const teaFinal = Math.round(cur.tea * mult);
+            document.getElementById('tb-btn-points').innerText = `Оплатить очками (${ptsFinal} очк.)`;
+            document.getElementById('tb-btn-debt').innerText = `Взять в долг (${teaFinal} чайных пак.)`;
+        }
+
+        function selectTagDur(idx) {
+            selectedDurIdx = idx;
+            renderTagDurations();
+        }
+
+        async function confirmBuyTag(payType) {
+            if (!selectedTagItem || !appData) return;
+            let finalTagName = selectedTagItem.name;
+            if (selectedTagItem.custom) {
+                finalTagName = document.getElementById('tb-custom-input').value.trim().toUpperCase();
+                if (!finalTagName) return tg.showAlert("Введи текст своего тега!");
+            }
+
+            const mult = selectedTagItem.custom ? 1.5 : 1;
+            const cur = TAG_DURATIONS[selectedDurIdx];
+            const cost = payType === 'points' ? Math.round(cur.pts * mult) : Math.round(cur.tea * mult);
+
+            if (payType === 'points' && (appData.rating || 0) < cost) {
+                return tg.showAlert(`Недостаточно очков рейтинга! Нужно: ${cost}, у вас: ${appData.rating || 0}. Вы можете взять тег в долг за чайные пакетики.`);
+            }
+
+            if (payType === 'debt') {
+                if (!confirm(`Оформить тег [${finalTagName}] в долг? К вашей задолженности клубу прибавится ${cost} чайных пакетиков.`)) return;
+            }
+
+            closeTagModal();
+            document.getElementById('loader').classList.add('show');
+            try {
+                const url = `${SCRIPT_URL}?action=buy_tag&acc_id=${currentAccId}&tag=${encodeURIComponent(finalTagName)}&pay_type=${payType}&cost=${cost}&hours=${cur.hours}`;
                 await fetch(url, { mode: "no-cors" });
             } catch (e) {}
 
@@ -612,7 +799,7 @@
                     <div style="background:rgba(245,185,66,0.12); padding:10px; border-radius:10px; margin-bottom:10px;">${timeStr}</div>
                     <b>Ваши привилегии:</b><br>
                     • Бронирование места за столом до старта;<br>
-                    • Бесплатный вход на закрытые игры (п. 7.2);<br>
+                    • Бесплатный вход на закрытые игры (${RULE_REFS.p72});<br>
                     • Приоритетное обслуживание.<br><br>
                     <b>Как продлить:</b> обратитесь к Владельцу X CLUB.
                 `;
@@ -624,7 +811,7 @@
                     • Предварительная бронь места за столом;<br>
                     • Бесплатный вход на закрытые турниры;<br>
                     • Приоритетное обслуживание.<br><br>
-                    <b>Как получить:</b> выдаётся Владельцем клуба за активность или победы (Раздел 4 Положения).
+                    <b>Как получить:</b> выдаётся Владельцем клуба за активность или победы (${RULE_REFS.r4} Положения).
                 `;
             }
             document.getElementById('status-info-overlay').classList.add('show');
@@ -633,7 +820,6 @@
         function closeStatusModal() {
             document.getElementById('status-info-overlay').classList.remove('show');
         }
-
         async function loadData() {
             if (!currentAccId) {
                 document.getElementById('auth-overlay').classList.add('show');
@@ -678,6 +864,23 @@
                 document.getElementById('prof-status').innerText = (currentAccId === OWNER_ID) ? "ВЛАДЕЛЕЦ КЛУБА" : data.status;
                 document.getElementById('prof-id').innerText = currentAccId;
 
+                const tagBadge = document.getElementById('prof-tag-badge');
+                const tagWrap = document.getElementById('prof-tag-timer-wrap');
+                if (data.tag) {
+                    tagBadge.innerText = data.tag;
+                    tagBadge.style.display = "inline-block";
+                    tagWrap.style.display = "flex";
+                    document.getElementById('prof-tag-until').innerText = `${data.tag} • ${formatRemainingTime(data.tag_until)}`;
+                } else {
+                    tagBadge.style.display = "none";
+                    tagWrap.style.display = "none";
+                }
+
+                const debtVal = Number(data.debt) || 0;
+                const debtEl = document.getElementById('prof-debt');
+                debtEl.innerText = `${debtVal} чайных пакетиков`;
+                debtEl.style.color = debtVal > 0 ? "var(--red)" : "var(--green)";
+
                 const avEl = document.getElementById('prof-avatar');
                 const photoUrl = data.avatar || (tgUser && tgUser.photo_url ? tgUser.photo_url : "");
                 if (photoUrl) {
@@ -698,7 +901,7 @@
                 } else if (data.status === "VIP") {
                     headerBadge.innerText = "V.I.P.";
                     headerBadge.classList.add('vip');
-                    document.getElementById('prof-vip-timer-wrap').style.display = 'block';
+                    document.getElementById('prof-vip-timer-wrap').style.display = 'flex';
                     document.getElementById('prof-vip-until').innerText = formatRemainingTime(data.vip_until);
                     if (!localStorage.getItem('vip_seen_' + currentAccId)) {
                         document.getElementById('vip-overlay').classList.add('show');
@@ -725,7 +928,7 @@
         async function registerUser() {
             const name = document.getElementById('reg-name').value.trim();
             const nick = document.getElementById('reg-nick').value.trim();
-            const squad = document.getElementById('reg-squad').value.trim();
+            const squad = formatSquad(document.getElementById('reg-squad').value);
             const pass = document.getElementById('reg-pass').value.trim();
             if (!name || !nick || !squad || !pass) return tg.showAlert("Заполни все поля регистрации!");
 
@@ -787,13 +990,14 @@
                 const pos = idx + 1;
                 const isMe = p.tg_id === currentAccId;
                 const vipBadge = p.status === "VIP" ? `<span style="color:var(--gold); font-size:10px; font-weight:bold;">[VIP]</span>` : "";
+                const tagBadge = p.tag ? `<span class="tag-pill">${p.tag}</span>` : "";
 
                 container.innerHTML += `
                     <div class="rank-row ${isMe ? 'me' : ''}">
                         <div style="display:flex; align-items:center;">
                             <span class="rank-num">#${pos}</span>
                             <div>
-                                <b>${p.name}</b> ${vipBadge}<br>
+                                <b>${p.name}</b> ${vipBadge} ${tagBadge}<br>
                                 <span style="font-size:11px; color:var(--muted);">${p.squad}</span>
                             </div>
                         </div>
@@ -945,18 +1149,22 @@
                 const isVip = p.status === "VIP";
                 const isBan = p.ban === "ДА";
                 const vipInfo = isVip ? ` (${formatRemainingTime(p.vip_until)})` : "";
+                const tagBadge = p.tag ? `<span class="tag-pill">${p.tag}</span>` : "";
+                const debtVal = Number(p.debt) || 0;
 
                 container.innerHTML += `
                     <div style="background: var(--card-light); padding: 12px; border-radius: 12px; margin-bottom: 10px; border: 1px solid ${isBan ? 'var(--red)' : 'var(--border)'};">
                         <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <b>${p.name}</b>
+                            <div><b>${p.name}</b> ${tagBadge}</div>
                             <span style="font-size:11px; color:${isVip ? 'var(--gold)' : 'var(--muted)'}; font-weight:700;">${p.status}${vipInfo} • ${p.rating} очк.</span>
                         </div>
-                        <div style="font-size:12px; color:var(--muted); margin-bottom:8px;">${p.squad} ${p.nickname ? '• @' + p.nickname.replace('@','') : ''}</div>
+                        <div style="font-size:12px; color:var(--muted); margin:4px 0 8px;">${p.squad} ${p.nickname ? '• @' + p.nickname.replace('@','') : ''} • Долг: <b style="color:${debtVal > 0 ? 'var(--red)' : 'var(--green)'};">${debtVal} пак.</b></div>
                         
                         <div>
                             <button class="btn btn-sm ${isVip ? 'btn-outline' : 'btn-gold'}" onclick="adminVip('${p.tg_id}', ${isVip})">${isVip ? 'Снять VIP' : 'Дать VIP'}</button>
                             <button class="btn btn-sm btn-outline" onclick="adminRating('${p.tg_id}', ${p.rating})">Рейтинг</button>
+                            <button class="btn btn-sm btn-outline" onclick="adminTag('${p.tg_id}', '${p.tag || ''}')">Тег</button>
+                            <button class="btn btn-sm btn-outline" onclick="adminDebt('${p.tg_id}', ${debtVal})">Долг</button>
                             <button class="btn btn-sm ${isBan ? 'btn' : 'btn-red'}" onclick="adminBan('${p.tg_id}', ${isBan})">${isBan ? 'Разбанить' : 'В Бан'}</button>
                         </div>
                     </div>
@@ -1031,7 +1239,6 @@
                 loadData();
             }, 1500);
         }
-
         async function adminUpdate(targetId, field, val, reason = "", hours = 72) {
             document.getElementById('loader').classList.add('show');
             try {
@@ -1046,7 +1253,7 @@
             if (isVip) {
                 adminUpdate(id, "vip", "ИГРОК");
             } else {
-                const hrs = prompt("На сколько часов выдать V.I.P.? (Введи 0 для бесконечного ∞ статуса, 24 = 1 день, 72 = 3 дня):", "0");
+                const hrs = prompt("На сколько часов выдать V.I.P.? (0 = навсегда ∞, 24 = 1 день, 72 = 3 дня):", "0");
                 if (hrs !== null) adminUpdate(id, "vip", "VIP", "", Number(hrs));
             }
         }
@@ -1056,11 +1263,28 @@
             if (val !== null) adminUpdate(id, "rating", val);
         }
 
+        function adminTag(id, current) {
+            const tag = prompt("Введите тег (оставьте пустым, чтобы снять тег):", current);
+            if (tag === null) return;
+            const cleanTag = tag.trim().toUpperCase();
+            if (!cleanTag) {
+                adminUpdate(id, "tag", "", "", 0);
+            } else {
+                const hrs = prompt("На сколько часов выдать тег? (72 = 3 дня, 168 = неделя, -1 = до конца смены 2 августа, 0 = навсегда ∞):", "-1");
+                if (hrs !== null) adminUpdate(id, "tag", cleanTag, "", Number(hrs));
+            }
+        }
+
+        function adminDebt(id, current) {
+            const val = prompt("Введите новую сумму задолженности клубу (в чайных пакетиках):", current);
+            if (val !== null) adminUpdate(id, "debt", val);
+        }
+
         function adminBan(id, isBan) {
             if (isBan) {
                 adminUpdate(id, "ban", "НЕТ", "");
             } else {
-                const reason = prompt("Укажите причину блокировки (Раздел 5):", "Нарушение правил стола");
+                const reason = prompt("Укажите причину блокировки (" + RULE_REFS.p51 + "):", "Нарушение правил стола");
                 if (reason !== null) adminUpdate(id, "ban", "ДА", reason);
             }
         }
