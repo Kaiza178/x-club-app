@@ -1091,7 +1091,7 @@
             if (t.status !== "ACTIVE") {
                 actionWrap.innerHTML = `<div style="text-align:center; color:var(--muted); font-size:12px;">Турнир завершён и перенесён в архив.</div>`;
             } else if (isJoined) {
-                actionWrap.innerHTML = `<button class="btn btn-outline" disabled>Вы уже записаны</button>`;
+                actionWrap.innerHTML = `<button class="btn btn-red" onclick="leaveTournament('${t.id}')">Отменить запись на турнир</button>`;
             } else if (t.players.length >= t.max_players) {
                 actionWrap.innerHTML = `<button class="btn btn-gold" onclick="joinTournament('${t.id}')">Встать в очередь (лист ожидания)</button>`;
             } else {
@@ -1123,6 +1123,18 @@
                 loadData();
             }, 1500);
         }
+        async function leaveTournament(tId) {
+            if (!confirm("Точно отменить вашу запись на этот турнир?")) return;
+            closeTournModal();
+                document.getElementById('loader').classList.add('show');
+                    try {
+                        await fetch(`${SCRIPT_URL}?action=leave_tournament&acc_id=${currentAccId}&t_id=${tId}`, { mode: "no-cors" });
+                        } catch (e) {}
+                    setTimeout(() => {
+                loadData();
+            }, 1500);
+        }
+
         function closeVipModal() {
             localStorage.setItem('vip_seen_' + currentAccId, 'true');
             document.getElementById('vip-overlay').classList.remove('show');
