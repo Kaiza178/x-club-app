@@ -280,13 +280,13 @@
             <div class="card-title">
                 <span class="title-with-icon">
                     <svg class="icon-svg" style="color:var(--green);" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                    <span>Допуск на игру (<span class="rule-p22">п. 2.2</span>)</span>
+                    <span>Допуск на игру (<span class="rule-p22">п. 1</span>)</span>
                 </span>
             </div>
             <div class="list-item">
                 <div style="display:flex; align-items:center; gap:8px;">
                     <svg class="icon-svg" style="color:var(--green);" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span>Регистрация в терминале <b>X club</b></span>
+                    <span>Регистрация в Telegram боте (по возможности)<b>X club</b></span>
                 </div>
             </div>
             <div class="list-item">
@@ -365,19 +365,19 @@
                 </span>
             </div>
             <p style="font-size: 13px;">Официальное Положение о проведении игр, комбинации и новости клуба:</p>
-            <button class="btn" onclick="openExternalUrl('https://google.com')">Открыть файл с правилами (PDF)</button>
-            <button class="btn btn-outline" onclick="openTgChannel('https://t.me')">Telegram-канал @X_club_Official</button>
+            <button class="btn" onclick="openExternalUrl('https://github.com/Kaiza178/x-club-app/blob/main/X%20club%20Rules%20(Official%20style)%20New%20bot.pdf')">Открыть файл с правилами</button>
+            <button class="btn btn-outline" onclick="openTgChannel('https://t.me/X_club_Official')">Telegram канал</button>
         </div>
 
         <div class="card">
             <div class="card-title">
                 <span class="title-with-icon">
                     <svg class="icon-svg" style="color:var(--gold);" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                    <span>Привилегии V.I.P. (<span class="rule-r4">Раздел 4</span>)</span>
+                    <span>Привилегии V.I.P. (<span class="rule-r4">п. 4</span>)</span>
                 </span>
             </div>
             <div class="list-item"><span>• <b>Бронирование места</b> за игровым столом до старта.</span></div>
-            <div class="list-item"><span>• <b>Бесплатный вход</b> на закрытые и спец. игры (<span class="rule-p72">п. 7.2</span>).</span></div>
+            <div class="list-item"><span>• <b>Бесплатный вход</b> на закрытые и спец. игры (<span class="rule-p72">п. 4.3</span>).</span></div>
             <div class="list-item"><span>• <b>Приоритетное обслуживание</b> без очереди.</span></div>
             <div class="list-item" style="color: var(--muted); font-size: 12px;"><span>Нажмите на свой статус в правом верхнем углу экрана, чтобы проверить срок действия или условия продления.</span></div>
         </div>
@@ -389,8 +389,8 @@
                     <span>Face Control и Чёрный список</span>
                 </span>
             </div>
-            <div class="list-item"><span>• <b>Face Control (<span class="rule-p51">п. 5.1</span>):</b> Администрация вправе отказать во входе без объяснения причин.</span></div>
-            <div class="list-item"><span>• <b>Чёрный список (<span class="rule-p55">п. 5.5</span>):</b> Выход из бана возможен только после компенсации ущерба Администрации (от <b>65 чайных пакетиков</b>).</span></div>
+            <div class="list-item"><span>• <b>Face Control (<span class="rule-p51">п. 1; 6.2</span>):</b> Администрация вправе отказать во входе без объяснения причин.</span></div>
+            <div class="list-item"><span>• <b>Чёрный список (<span class="rule-p55">п. 16</span>):</b> Выход из бана возможен только после компенсации ущерба Администрации (от <b>65 чайных пакетиков</b>).</span></div>
         </div>
     </div>
     <!-- 5. ПРОФИЛЬ -->
@@ -524,29 +524,30 @@
 
         // Удобная настройка номеров пунктов правил (меняй здесь — обновится везде)
         const RULE_REFS = {
-            p22: "п. 2.2",
-            r4:  "Раздел 4",
-            p51: "п. 5.1",
-            p55: "п. 5.5",
-            p72: "п. 7.2"
+            p22: "п. 1",
+            r4:  "п. 4",
+            p51: "п. 1; 6.2",
+            p55: "п. 16",
+            p72: "п. 4.3"
         };
 
         // Каталог тегов и тарифов (часы: 72 = 3 дня, 168 = неделя, -1 = до 2 августа, 0 = навсегда)
         const TAG_CATALOG = [
-            { id: "shark", name: "АКУЛА СТОЛА", custom: false },
+            { id: "mogger", name: "МОГГЕР", custom: false },
             { id: "bluff", name: "БЛЕФ-МАСТЕР", custom: false },
-            { id: "allin", name: "ОЛЛ-ИН", custom: false },
-            { id: "cold",  name: "ХОЛОДНЫЙ РАСЧЁТ", custom: false },
+            { id: "allin", name: "ОЛЛИНь", custom: false },
+            { id: "pkrface",  name: "POKERFACE", custom: false },
             { id: "leg",   name: "ЛЕГЕНДА X", custom: false },
             { id: "cust",  name: "СВОЙ КАСТОМНЫЙ ТЕГ", custom: true }
         ];
 
         const TAG_DURATIONS = [
-            { label: "На 3 дня", hours: 72, pts: 15, tea: 10 },
-            { label: "На 7 дней (неделя)", hours: 168, pts: 30, tea: 20 },
-            { label: "До конца смены (до 2 августа)", hours: -1, pts: 50, tea: 35 },
-            { label: "Навсегда (∞)", hours: 0, pts: 100, tea: 65 }
+            { label: "На 3 дня", hours: 72, pts: 10, tea: 6, custPts: 23, custTea: 15 },
+            { label: "На 7 дней (неделя)", hours: 168, pts: 20, tea: 12, custPts: 45, custTea: 30 },
+            { label: "До конца смены (до 2 августа)", hours: -1, pts: 35, tea: 20, custPts: 75, custTea: 53 },
+            { label: "Навсегда (∞)", hours: 0, pts: 70, tea: 40, custPts: 150, custTea: 98 }
         ];
+
 
         const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : {
             expand: () => {},
@@ -685,14 +686,14 @@
             document.getElementById('tag-buy-overlay').classList.remove('show');
         }
 
-        function renderTagDurations() {
+                function renderTagDurations() {
             const box = document.getElementById('tb-durations-list');
             box.innerHTML = "";
-            const mult = selectedTagItem && selectedTagItem.custom ? 1.5 : 1;
+            const isCust = selectedTagItem && selectedTagItem.custom;
 
             TAG_DURATIONS.forEach((d, idx) => {
-                const ptsCost = Math.round(d.pts * mult);
-                const teaCost = Math.round(d.tea * mult);
+                const ptsCost = isCust ? d.custPts : d.pts;
+                const teaCost = isCust ? d.custTea : d.tea;
                 const isSel = idx === selectedDurIdx;
                 box.innerHTML += `
                     <div class="dur-btn ${isSel ? 'selected' : ''}" onclick="selectTagDur(${idx})">
@@ -703,8 +704,8 @@
             });
 
             const cur = TAG_DURATIONS[selectedDurIdx];
-            const ptsFinal = Math.round(cur.pts * mult);
-            const teaFinal = Math.round(cur.tea * mult);
+            const ptsFinal = isCust ? cur.custPts : cur.pts;
+            const teaFinal = isCust ? cur.custTea : cur.tea;
             document.getElementById('tb-btn-points').innerText = `Оплатить очками (${ptsFinal} очк.)`;
             document.getElementById('tb-btn-debt').innerText = `Взять в долг (${teaFinal} чайных пак.)`;
         }
@@ -722,9 +723,10 @@
                 if (!finalTagName) return tg.showAlert("Введи текст своего тега!");
             }
 
-            const mult = selectedTagItem.custom ? 1.5 : 1;
+            const isCust = selectedTagItem.custom;
             const cur = TAG_DURATIONS[selectedDurIdx];
-            const cost = payType === 'points' ? Math.round(cur.pts * mult) : Math.round(cur.tea * mult);
+            const cost = payType === 'points' ? (isCust ? cur.custPts : cur.pts) : (isCust ? cur.custTea : cur.tea);
+
 
             if (payType === 'points' && (appData.rating || 0) < cost) {
                 return tg.showAlert(`Недостаточно очков рейтинга! Нужно: ${cost}, у вас: ${appData.rating || 0}. Вы можете взять тег в долг за чайные пакетики.`);
