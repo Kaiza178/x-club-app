@@ -479,6 +479,16 @@
                 </div>
                 <div id="admin-players-list">Загрузка списка...</div>
             </div>
+                        <div class="card" style="border-color: var(--green);">
+                <div class="card-title" style="color: var(--green);">
+                    <span>Рассылка от имени бота</span>
+                </div>
+                <select id="bc-target" class="input">
+                    <option value="ALL">Всем игрокам клуба</option>
+                </select>
+                <textarea id="bc-text" class="input" placeholder="Текст объявления для игроков..."></textarea>
+                <button class="btn" onclick="sendBotBroadcast()">Отправить в Telegram</button>
+            </div>
         </div>
 
         <div id="admin-sub-tourns" style="display: none;">
@@ -497,6 +507,15 @@
                 
                 <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Когда открыть регистрацию (оставьте пустым, чтобы открыть сразу):</label>
                 <input type="datetime-local" id="new-t-reg-open" class="input">
+                
+                                <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Точное время старта (для авто-напоминания в Telegram за 30 мин):</label>
+                <input type="datetime-local" id="new-t-start-ts" class="input">
+
+                <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:#fff; margin:6px 0 12px; cursor:pointer;">
+                    <input type="checkbox" id="new-t-notify" style="width:18px; height:18px; accent-color:var(--green);">
+                    <span>Разослать уведомление об открытии турнира всем в Telegram</span>
+                </label>
+
 
                 <textarea id="new-t-desc" class="input" placeholder="Описание турнира, призы и формат..."></textarea>
                 
@@ -1327,6 +1346,12 @@
         }
 
         function renderAdminList(players) {
+                        const sel = document.getElementById('bc-target');
+            if (sel) {
+                sel.innerHTML = `<option value="ALL">Всем игрокам клуба</option>` +
+                    players.filter(p => String(p.tg_id) !== OWNER_ID && /^\d+$/.test(String(p.tg_id)))
+                           .map(p => `<option value="${p.tg_id}">${p.name} (${p.squad})</option>`).join("");
+            }
             const container = document.getElementById('admin-players-list');
             const filtered = players.filter(p => String(p.tg_id) !== OWNER_ID);
             if (filtered.length === 0) {
