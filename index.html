@@ -51,11 +51,32 @@
         .btn-red { background: var(--red); color: #fff; }
         .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
         .btn-sm { padding: 7px 10px; font-size: 12px; display: inline-block; width: auto; margin-top: 6px; margin-right: 4px; }
-        
         .sub-tabs { display: flex; gap: 6px; margin-bottom: 14px; background: var(--card-light); padding: 4px; border-radius: 10px; }
         .sub-tab { flex: 1; text-align: center; padding: 8px 4px; font-size: 12px; font-weight: 700; border-radius: 8px; color: var(--muted); cursor: pointer; }
         .sub-tab.active { background: var(--card); color: var(--green); }
         
+        .season-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: none; }
+        .season-strip::-webkit-scrollbar { display: none; }
+        .season-pill { flex-shrink: 0; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 9px 14px; cursor: pointer; text-align: left; }
+        .season-pill.active { background: rgba(0, 210, 106, 0.14); border-color: var(--green); }
+        .season-pill-title { font-size: 13px; font-weight: 800; color: var(--text); }
+        .season-pill.active .season-pill-title { color: var(--green); }
+        .season-pill-sub { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+        .big-tourn-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 16px; cursor: pointer; }
+        .big-tourn-card.active-border { border-color: rgba(245, 185, 66, 0.45); }
+        .tourn-banner { position: relative; height: 132px; background: radial-gradient(circle at 20% 20%, rgba(0, 210, 106, 0.22), transparent 55%), radial-gradient(circle at 85% 80%, rgba(245, 185, 66, 0.2), transparent 55%), linear-gradient(135deg, #10141a 0%, #090b0e 100%); display: flex; flex-direction: column; justify-content: center; padding: 16px; border-bottom: 1px solid var(--border); }
+        .tourn-banner-kicker { font-size: 10px; font-weight: 800; letter-spacing: 2px; color: var(--green); text-transform: uppercase; }
+        .tourn-banner-main { font-size: 24px; font-weight: 900; letter-spacing: 1px; color: #fff; margin-top: 2px; line-height: 1.1; }
+        .tourn-seats-pill { position: absolute; top: 12px; right: 12px; background: rgba(11, 13, 16, 0.9); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; padding: 6px 10px; text-align: center; backdrop-filter: blur(6px); }
+        .tourn-seats-num { font-size: 14px; font-weight: 900; color: #fff; }
+        .tourn-seats-lbl { font-size: 9px; color: var(--muted); text-transform: uppercase; }
+        .tourn-body { padding: 16px; }
+        .tourn-status-chip { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; background: rgba(0, 210, 106, 0.14); color: var(--green); margin-bottom: 10px; }
+        .tourn-status-chip.wait { background: rgba(245, 185, 66, 0.14); color: var(--gold); }
+        .tourn-status-chip.closed { background: rgba(139, 148, 158, 0.15); color: var(--muted); }
+        .tourn-meta-box { background: var(--card-light); border-radius: 12px; padding: 10px 12px; margin: 10px 0 4px; font-size: 12px; line-height: 1.5; color: #d0d7de; }
+
         .input { width: 100%; background: var(--card-light); border: 1px solid var(--border); color: var(--text); padding: 12px; border-radius: 10px; font-size: 16px; margin-bottom: 10px; outline: none; }
         textarea.input { resize: vertical; min-height: 85px; }
         
@@ -138,14 +159,22 @@
                 <div style="font-size: 18px; font-weight: 800; color: var(--green);">Редактировать профиль</div>
                 <div onclick="closeEditProfile()" style="font-size: 20px; color: var(--muted); cursor: pointer; padding: 0 6px;">✕</div>
             </div>
+
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px; background:var(--card-light); padding:10px; border-radius:12px;">
+                <div id="edit-avatar-preview" class="avatar-circle">X</div>
+                <div style="flex:1;">
+                    <label for="edit-avatar-file" class="btn btn-sm btn-outline" style="margin:0; cursor:pointer; display:inline-block;">Выбрать фото из галереи</label>
+                    <input type="file" id="edit-avatar-file" accept="image/*" style="display:none;" onchange="handleAvatarFile(event)">
+                    <div style="font-size:10px; color:var(--muted); margin-top:4px;">Фото сожмётся автоматически</div>
+                </div>
+            </div>
+
             <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Клубное имя</label>
             <input type="text" id="edit-name" class="input" placeholder="Имя и Фамилия">
             <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Внешний никнейм</label>
             <input type="text" id="edit-nick" class="input" placeholder="Никнейм">
             <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Отряд или статус (цифра или Вожатый)</label>
             <input type="text" id="edit-squad" class="input" placeholder="Например: 2 или Вожатый">
-            <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Ссылка на аватарку (URL картинки)</label>
-            <input type="text" id="edit-avatar" class="input" placeholder="https://... (оставьте пустым для инициала)">
             <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Новый пароль (если хотите сменить)</label>
             <input type="password" id="edit-pass" class="input" placeholder="Оставьте пустым, чтобы не менять">
             <button class="btn" onclick="saveProfileChanges()">Сохранить изменения</button>
@@ -183,7 +212,7 @@
                 <div style="font-size: 11px; color: var(--muted); text-transform: uppercase;">Причина блокировки:</div>
                 <div id="ban-reason-text" style="font-size: 14px; font-weight: 700; color: #fff; margin-top: 4px;">—</div>
             </div>
-            <p style="font-size: 13px; color: var(--muted);">Согласно <span class="rule-p55">п. 5.5</span> Положения, разблокировка возможна только при внесении компенсации за материальный и моральный ущерб Администрации (от <b>65 чайных пакетиков</b>) по решению Владельца.</p>
+            <p style="font-size: 13px; color: var(--muted);">Согласно <span class="rule-p16">п. 16</span> Положения, разблокировка возможна только при внесении компенсации за материальный и моральный ущерб Администрации (от <b>65 чайных пакетиков</b>) по решению Владельца.</p>
             <button class="btn btn-outline" style="margin-top:14px;" onclick="logoutUser()">Выйти из аккаунта</button>
         </div>
     </div>
@@ -196,9 +225,9 @@
             <div style="font-size: 20px; font-weight: 900; color: var(--gold); margin-bottom: 8px;">ПОЗДРАВЛЯЕМ</div>
             <p style="color: #fff; font-weight: 700; font-size: 15px;">Вам присвоен статус V.I.P. клиент</p>
             <div style="background: rgba(245,185,66,0.12); padding: 14px; border-radius: 12px; margin: 14px 0; text-align: left; font-size: 13px; line-height: 1.5;">
-                <b style="color: var(--gold);">Ваши привилегии (<span class="rule-r4">Раздел 4</span>):</b><br>
+                <b style="color: var(--gold);">Ваши привилегии (<span class="rule-p4">п. 4</span>):</b><br>
                 • Предварительное бронирование места за столом;<br>
-                • Бесплатный вход на закрытые и спец. игры (<span class="rule-p72">п. 7.2</span>);<br>
+                • Бесплатный вход на закрытые и спец. игры (<span class="rule-p43">п. 4.3</span>);<br>
                 • Приоритетное (внеочередное) обслуживание.
             </div>
             <button class="btn btn-gold" onclick="closeVipModal()">Перейти в терминал</button>
@@ -225,7 +254,7 @@
 
             <div class="sub-tabs">
                 <div class="sub-tab active" onclick="switchTournDetailTab('desc', this)">Описание</div>
-                <div class="sub-tab" onclick="switchTournDetailTab('format', this)">Взнос и списки</div>
+                <div class="sub-tab" onclick="switchTournDetailTab('format', this)">Условия и списки</div>
                 <div class="sub-tab" onclick="switchTournDetailTab('blinds', this)">Блайнды</div>
             </div>
 
@@ -280,7 +309,7 @@
             <div class="card-title">
                 <span class="title-with-icon">
                     <svg class="icon-svg" style="color:var(--green);" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                    <span>Допуск на игру (<span class="rule-p22">п. 1</span>)</span>
+                    <span>Допуск на игру (<span class="rule-p1">п. 1</span>)</span>
                 </span>
             </div>
             <div class="list-item">
@@ -315,39 +344,38 @@
         </div>
     </div>
 
-    <!-- 3. РЕЙТИНГ -->
+    <!-- 3. РЕЙТИНГ ПО СЕЗОНАМ -->
     <div id="tab-rating" class="section">
-        <div class="card card-gold" style="padding: 14px;">
-            <div class="card-title" style="color: var(--gold); font-size: 14px; margin-bottom: 6px;">
-                <span class="title-with-icon">
-                    <svg class="icon-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-                    <span>Как попасть в рейтинг?</span>
-                </span>
-            </div>
-            <p style="font-size: 12px; color: #d0d7de; margin-bottom: 0;">В таблице лидеров отображаются только участники, набравшие <b>от 1 очка и выше</b>. Очки начисляются за участие в турнирах X CLUB и призовые места.</p>
-        </div>
+        <div class="season-strip" id="rating-seasons-strip"></div>
 
-        <div class="grid-3">
-            <div class="stat-box">
-                <div class="stat-val" id="rat-rank">—</div>
-                <div class="stat-lbl">Твоё место</div>
+        <div class="card card-gold" style="padding: 16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span style="font-size:13px; font-weight:800; color:var(--gold);">Ваш результат</span>
+                <span style="font-size:11px; color:var(--muted);" id="rat-participants-lbl">0 участников</span>
             </div>
-            <div class="stat-box">
-                <div class="stat-val" id="rat-pts">0</div>
-                <div class="stat-lbl">Очки</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-val" style="color: var(--gold);" id="rat-total">0</div>
-                <div class="stat-lbl">В топе</div>
+            <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px;">
+                <div>
+                    <div style="font-size:10px; color:var(--muted); text-transform:uppercase;">Место</div>
+                    <div style="font-size:22px; font-weight:900; color:#fff;" id="rat-rank">—</div>
+                </div>
+                <div>
+                    <div style="font-size:10px; color:var(--muted); text-transform:uppercase;">Рейтинг</div>
+                    <div style="font-size:22px; font-weight:900; color:var(--green);" id="rat-pts">0</div>
+                </div>
+                <div>
+                    <div style="font-size:10px; color:var(--muted); text-transform:uppercase;">В топе</div>
+                    <div style="font-size:22px; font-weight:900; color:var(--gold);" id="rat-total">0</div>
+                </div>
             </div>
         </div>
 
         <div class="card">
             <div class="card-title">
                 <span class="title-with-icon">
-                    <svg class="icon-svg" style="color:var(--gold);" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-                    <span>Таблица лидеров X club</span>
+                    <svg class="icon-svg" style="color:var(--gold);" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                    <span>Рейтинг игроков</span>
                 </span>
+                <span style="font-size:11px; color:var(--green); font-weight:700;" id="rat-season-name">За всё время</span>
             </div>
             <div id="rating-list">
                 <p style="color: var(--muted);">Загрузка рейтинга...</p>
@@ -355,7 +383,7 @@
         </div>
     </div>
 
-    <!-- 4. ИНФО (ОРГ. МОМЕНТЫ) -->
+    <!-- 4. ИНФО -->
     <div id="tab-org" class="section">
         <div class="card">
             <div class="card-title">
@@ -365,19 +393,19 @@
                 </span>
             </div>
             <p style="font-size: 13px;">Официальное Положение о проведении игр, комбинации и новости клуба:</p>
-            <button class="btn" onclick="openExternalUrl('https://github.com/Kaiza178/x-club-app/blob/main/X%20club%20Rules%20(Official%20style)%20New%20bot.pdf')">Открыть файл с правилами</button>
-            <button class="btn btn-outline" onclick="openTgChannel('https://t.me/X_club_Official')">Telegram канал</button>
+            <button class="btn" onclick="openExternalUrl('https://google.com')">Открыть файл с правилами</button>
+            <button class="btn btn-outline" onclick="openTgChannel('https://t.me')">Telegram канал</button>
         </div>
 
         <div class="card">
             <div class="card-title">
                 <span class="title-with-icon">
                     <svg class="icon-svg" style="color:var(--gold);" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                    <span>Привилегии V.I.P. (<span class="rule-r4">п. 4</span>)</span>
+                    <span>Привилегии V.I.P. (<span class="rule-p4">п. 4</span>)</span>
                 </span>
             </div>
             <div class="list-item"><span>• <b>Бронирование места</b> за игровым столом до старта.</span></div>
-            <div class="list-item"><span>• <b>Бесплатный вход</b> на закрытые и спец. игры (<span class="rule-p72">п. 4.3</span>).</span></div>
+            <div class="list-item"><span>• <b>Бесплатный вход</b> на закрытые и спец. игры (<span class="rule-p43">п. 4.3</span>).</span></div>
             <div class="list-item"><span>• <b>Приоритетное обслуживание</b> без очереди.</span></div>
             <div class="list-item" style="color: var(--muted); font-size: 12px;"><span>Нажмите на свой статус в правом верхнем углу экрана, чтобы проверить срок действия или условия продления.</span></div>
         </div>
@@ -389,8 +417,8 @@
                     <span>Face Control и Чёрный список</span>
                 </span>
             </div>
-            <div class="list-item"><span>• <b>Face Control (<span class="rule-p51">п. 1; 6.2</span>):</b> Администрация вправе отказать во входе без объяснения причин.</span></div>
-            <div class="list-item"><span>• <b>Чёрный список (<span class="rule-p55">п. 16</span>):</b> Выход из бана возможен только после компенсации ущерба Администрации (от <b>65 чайных пакетиков</b>).</span></div>
+            <div class="list-item"><span>• <b>Face Control (<span class="rule-p162">п. 1; 6.2</span>):</b> Администрация вправе отказать во входе без объяснения причин.</span></div>
+            <div class="list-item"><span>• <b>Чёрный список (<span class="rule-p16">п. 16</span>):</b> Выход из бана возможен только после компенсации ущерба Администрации (от <b>65 чайных пакетиков</b>).</span></div>
         </div>
     </div>
     <!-- 5. ПРОФИЛЬ -->
@@ -433,12 +461,12 @@
         <button class="btn btn-outline" onclick="logoutUser()">Выйти из аккаунта (Log out)</button>
         <button id="btn-delete-acc" class="btn btn-red" style="margin-top: 10px;" onclick="deleteAccount()">Удалить аккаунт навсегда</button>
     </div>
-
     <!-- 6. АДМИН-ПАНЕЛЬ -->
     <div id="tab-admin" class="section">
         <div class="sub-tabs">
             <div class="sub-tab active" onclick="switchAdminSubTab('players', this)">Игроки</div>
             <div class="sub-tab" onclick="switchAdminSubTab('tourns', this)">Турниры</div>
+            <div class="sub-tab" onclick="switchAdminSubTab('seasons', this)">Площадки</div>
         </div>
 
         <div id="admin-sub-players">
@@ -462,9 +490,14 @@
                     </span>
                 </div>
                 <input type="text" id="new-t-title" class="input" placeholder="Название (например: Вечерний Кубок X CLUB)">
-                <input type="text" id="new-t-date" class="input" placeholder="Дата и время (например: Завтра, 20:30)">
+                <input type="text" id="new-t-date" class="input" placeholder="Дата и время игры (например: Завтра, 20:30)">
                 <input type="text" id="new-t-buyin" class="input" placeholder="Взнос (например: 20 чайных пакетиков / VIP бесплатно)">
+                <input type="text" id="new-t-stack" class="input" placeholder="Стартовый стек (например: 1 000 фишек)">
                 <input type="number" id="new-t-max" class="input" placeholder="Максимум мест за столом (например: 10)">
+                
+                <label style="font-size:11px; color:var(--muted); display:block; margin-bottom:4px;">Когда открыть регистрацию (оставьте пустым, чтобы открыть сразу):</label>
+                <input type="datetime-local" id="new-t-reg-open" class="input">
+
                 <textarea id="new-t-desc" class="input" placeholder="Описание турнира, призы и формат..."></textarea>
                 
                 <div style="font-size: 12px; color: var(--muted); margin-bottom: 6px;">Выбрать сетку блайндов в 1 клик (10 уровней):</div>
@@ -487,9 +520,21 @@
                 <div id="admin-tourns-list">Нет турниров</div>
             </div>
         </div>
+
+        <div id="admin-sub-seasons" style="display: none;">
+            <div class="card" style="border-color: var(--gold);">
+                <div class="card-title" style="color: var(--gold);">
+                    <span>Площадки и сезоны рейтинга</span>
+                </div>
+                <p style="font-size:12px; color:var(--muted);">Добавляй новые площадки или смены — они сразу появятся в ленте вкладки «Рейтинг».</p>
+                <input type="text" id="new-season-name" class="input" placeholder="Например: Городской этап 2027">
+                <button class="btn btn-gold" onclick="addNewSeason()">Добавить площадку / сезон</button>
+                <div id="admin-seasons-list" style="margin-top:14px;"></div>
+            </div>
+        </div>
     </div>
 
-    <!-- НИЖНЕЕ МЕНЮ С ВЕКТОРНЫМИ ИКОНКАМИ -->
+    <!-- НИЖНЕЕ МЕНЮ -->
     <div class="tabs-wrapper">
         <div class="tabs">
             <div class="tab active" id="nav-home" onclick="switchTab('home', this)">
@@ -522,23 +567,21 @@
         const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwMphAD9srGIetdrrT-5fuhH4-vysI1mTozFZAYfBm501OnqUy2181oU9lXVvko2BBzkQ/exec";
         const OWNER_ID = "5867953216";
 
-        // Удобная настройка номеров пунктов правил (меняй здесь — обновится везде)
         const RULE_REFS = {
-            p22: "п. 1",
-            r4:  "п. 4",
-            p51: "п. 1; 6.2",
-            p55: "п. 16",
-            p72: "п. 4.3"
+            p1:   "п. 1",
+            p4:   "п. 4",
+            p43:  "п. 4.3",
+            p162: "п. 1; 6.2",
+            p16:  "п. 16"
         };
 
-        // Каталог тегов и тарифов (часы: 72 = 3 дня, 168 = неделя, -1 = до 2 августа, 0 = навсегда)
         const TAG_CATALOG = [
-            { id: "mogger", name: "МОГГЕР", custom: false },
-            { id: "bluff", name: "БЛЕФ-МАСТЕР", custom: false },
-            { id: "allin", name: "ОЛЛИНь", custom: false },
-            { id: "pkrface",  name: "POKERFACE", custom: false },
-            { id: "leg",   name: "ЛЕГЕНДА X", custom: false },
-            { id: "cust",  name: "СВОЙ КАСТОМНЫЙ ТЕГ", custom: true }
+            { id: "mogger",  name: "МОГГЕР", custom: false },
+            { id: "bluff",   name: "БЛЕФ-МАСТЕР", custom: false },
+            { id: "allin",   name: "ОЛЛ-ИН", custom: false },
+            { id: "pkrface", name: "POKERFACE", custom: false },
+            { id: "leg",     name: "ЛЕГЕНДА X", custom: false },
+            { id: "cust",    name: "СВОЙ КАСТОМНЫЙ ТЕГ", custom: true }
         ];
 
         const TAG_DURATIONS = [
@@ -547,7 +590,6 @@
             { label: "До конца смены (до 2 августа)", hours: -1, pts: 35, tea: 20, custPts: 75, custTea: 53 },
             { label: "Навсегда (∞)", hours: 0, pts: 70, tea: 40, custPts: 150, custTea: 98 }
         ];
-
 
         const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : {
             expand: () => {},
@@ -593,8 +635,10 @@
 
         let appData = null;
         let currentTournMode = "ACTIVE";
+        let currentSeason = "ALL";
         let selectedTagItem = null;
         let selectedDurIdx = 0;
+        let tempAvatarBase64 = null;
 
         function switchTab(tabId, el) {
             document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -608,6 +652,7 @@
             el.classList.add('active');
             document.getElementById('admin-sub-players').style.display = sub === 'players' ? 'block' : 'none';
             document.getElementById('admin-sub-tourns').style.display = sub === 'tourns' ? 'block' : 'none';
+            document.getElementById('admin-sub-seasons').style.display = sub === 'seasons' ? 'block' : 'none';
         }
 
         function switchAuthMode(mode) {
@@ -617,13 +662,43 @@
             document.getElementById('auth-form-login').style.display = mode === 'login' ? 'block' : 'none';
         }
 
+        function handleAvatarFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const size = 140;
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+                    const minSide = Math.min(img.width, img.height);
+                    const sx = (img.width - minSide) / 2;
+                    const sy = (img.height - minSide) / 2;
+                    ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+                    tempAvatarBase64 = canvas.toDataURL('image/jpeg', 0.72);
+                    document.getElementById('edit-avatar-preview').innerHTML = `<img src="${tempAvatarBase64}" style="width:100%; height:100%; object-fit:cover;">`;
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
         function openEditProfile() {
             if (!appData) return;
+            tempAvatarBase64 = null;
             document.getElementById('edit-name').value = appData.name || "";
             document.getElementById('edit-nick').value = appData.nickname || "";
             document.getElementById('edit-squad').value = appData.squad || "";
-            document.getElementById('edit-avatar').value = appData.avatar || "";
             document.getElementById('edit-pass').value = "";
+            const prev = document.getElementById('edit-avatar-preview');
+            if (appData.avatar) {
+                prev.innerHTML = `<img src="${appData.avatar}" style="width:100%; height:100%; object-fit:cover;">`;
+            } else {
+                prev.innerText = appData.name ? appData.name.charAt(0).toUpperCase() : "X";
+            }
             document.getElementById('edit-profile-overlay').classList.add('show');
         }
 
@@ -635,21 +710,31 @@
             const name = document.getElementById('edit-name').value.trim();
             const nick = document.getElementById('edit-nick').value.trim();
             const squad = formatSquad(document.getElementById('edit-squad').value);
-            const avatar = document.getElementById('edit-avatar').value.trim();
             const pass = document.getElementById('edit-pass').value.trim();
-
             if (!name || !squad) return tg.showAlert("Клубное имя и отряд не могут быть пустыми!");
 
             closeEditProfile();
             document.getElementById('loader').classList.add('show');
             try {
-                const url = `${SCRIPT_URL}?action=edit_profile&acc_id=${currentAccId}&name=${encodeURIComponent(name)}&nickname=${encodeURIComponent(nick)}&squad=${encodeURIComponent(squad)}&avatar=${encodeURIComponent(avatar)}&password=${encodeURIComponent(pass)}`;
-                await fetch(url, { mode: "no-cors" });
+                const payload = {
+                    action: "edit_profile",
+                    acc_id: currentAccId,
+                    name: name,
+                    nickname: nick,
+                    squad: squad,
+                    password: pass
+                };
+                if (tempAvatarBase64 !== null) payload.avatar = tempAvatarBase64;
+                await fetch(SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    body: JSON.stringify(payload)
+                });
             } catch (e) {}
 
             setTimeout(() => {
                 loadData();
-            }, 1500);
+            }, 1600);
         }
         function renderTagShop() {
             const listEl = document.getElementById('tag-shop-list');
@@ -686,7 +771,7 @@
             document.getElementById('tag-buy-overlay').classList.remove('show');
         }
 
-                function renderTagDurations() {
+        function renderTagDurations() {
             const box = document.getElementById('tb-durations-list');
             box.innerHTML = "";
             const isCust = selectedTagItem && selectedTagItem.custom;
@@ -726,7 +811,6 @@
             const isCust = selectedTagItem.custom;
             const cur = TAG_DURATIONS[selectedDurIdx];
             const cost = payType === 'points' ? (isCust ? cur.custPts : cur.pts) : (isCust ? cur.custTea : cur.tea);
-
 
             if (payType === 'points' && (appData.rating || 0) < cost) {
                 return tg.showAlert(`Недостаточно очков рейтинга! Нужно: ${cost}, у вас: ${appData.rating || 0}. Вы можете взять тег в долг за чайные пакетики.`);
@@ -801,7 +885,7 @@
                     <div style="background:rgba(245,185,66,0.12); padding:10px; border-radius:10px; margin-bottom:10px;">${timeStr}</div>
                     <b>Ваши привилегии:</b><br>
                     • Бронирование места за столом до старта;<br>
-                    • Бесплатный вход на закрытые игры (${RULE_REFS.p72});<br>
+                    • Бесплатный вход на закрытые игры (${RULE_REFS.p43});<br>
                     • Приоритетное обслуживание.<br><br>
                     <b>Как продлить:</b> обратитесь к Владельцу X CLUB.
                 `;
@@ -813,7 +897,7 @@
                     • Предварительная бронь места за столом;<br>
                     • Бесплатный вход на закрытые турниры;<br>
                     • Приоритетное обслуживание.<br><br>
-                    <b>Как получить:</b> выдаётся Владельцем клуба за активность или победы (${RULE_REFS.r4} Положения).
+                    <b>Как получить:</b> выдаётся Владельцем клуба за активность или победы (${RULE_REFS.p4} Положения).
                 `;
             }
             document.getElementById('status-info-overlay').classList.add('show');
@@ -852,10 +936,6 @@
                 document.getElementById('home-rank').innerText = rankText;
                 document.getElementById('home-rating').innerText = data.rating;
                 document.getElementById('home-status-short').innerText = (currentAccId === OWNER_ID) ? "ВЛАДЕЛЕЦ" : data.status;
-
-                document.getElementById('rat-rank').innerText = rankText;
-                document.getElementById('rat-pts').innerText = data.rating;
-                document.getElementById('rat-total').innerText = data.leaderboard ? data.leaderboard.length : 0;
 
                 const cleanNick = data.nickname ? (data.nickname.startsWith('@') ? data.nickname : '@' + data.nickname) : '—';
                 document.getElementById('prof-name-top').innerText = data.name;
@@ -914,13 +994,15 @@
                     localStorage.removeItem('vip_seen_' + currentAccId);
                 }
 
-                renderLeaderboard(data.leaderboard);
+                renderSeasonStrip();
+                renderLeaderboard();
                 renderTournaments(data.tournaments || []);
 
                 if (data.isAdmin) {
                     document.getElementById('nav-admin').style.display = 'flex';
                     renderAdminList(data.allPlayers);
                     renderAdminTourns(data.tournaments || []);
+                    renderAdminSeasons();
                 }
             } catch (e) {
                 document.getElementById('loader').classList.remove('show');
@@ -981,14 +1063,58 @@
             }
         }
 
-        function renderLeaderboard(list) {
+        function renderSeasonStrip() {
+            const strip = document.getElementById('rating-seasons-strip');
+            if (!strip || !appData) return;
+            const seasons = appData.seasons_list || ["3 Пионер 2027"];
+            let html = `
+                <div class="season-pill ${currentSeason === 'ALL' ? 'active' : ''}" onclick="selectSeason('ALL')">
+                    <div class="season-pill-title">За всё время</div>
+                    <div class="season-pill-sub">Общий зачёт</div>
+                </div>
+            `;
+            seasons.forEach(s => {
+                html += `
+                    <div class="season-pill ${currentSeason === s ? 'active' : ''}" onclick="selectSeason('${s.replace(/'/g, "\\'")}')">
+                        <div class="season-pill-title">${s}</div>
+                        <div class="season-pill-sub">Площадка / Сезон</div>
+                    </div>
+                `;
+            });
+            strip.innerHTML = html;
+        }
+
+        function selectSeason(s) {
+            currentSeason = s;
+            renderSeasonStrip();
+            renderLeaderboard();
+        }
+
+        function renderLeaderboard() {
             const container = document.getElementById('rating-list');
-            if (!list || list.length === 0) {
-                container.innerHTML = `<p style="color: var(--muted);">В рейтинге пока никого нет. Сыграйте первый турнир, чтобы набрать очки!</p>`;
+            if (!appData || !appData.leaderboard) return;
+
+            document.getElementById('rat-season-name').innerText = currentSeason === "ALL" ? "За всё время" : currentSeason;
+
+            const scored = appData.leaderboard.map(p => {
+                const pts = currentSeason === "ALL" ? (Number(p.rating) || 0) : (Number((p.seasons || {})[currentSeason]) || 0);
+                return Object.assign({}, p, { viewPts: pts });
+            }).filter(p => p.viewPts > 0).sort((a, b) => b.viewPts - a.viewPts);
+
+            const myIdx = scored.findIndex(p => p.tg_id === currentAccId);
+            const myPts = currentSeason === "ALL" ? (Number(appData.rating) || 0) : (Number((appData.seasons || {})[currentSeason]) || 0);
+
+            document.getElementById('rat-rank').innerText = myIdx !== -1 ? `#${myIdx + 1}` : "—";
+            document.getElementById('rat-pts').innerText = myPts;
+            document.getElementById('rat-total').innerText = scored.length;
+            document.getElementById('rat-participants-lbl').innerText = `${scored.length} в рейтинге`;
+
+            if (scored.length === 0) {
+                container.innerHTML = `<p style="color: var(--muted);">В этом зачёте пока никого нет. Сыграйте турнир, чтобы набрать очки!</p>`;
                 return;
             }
             container.innerHTML = "";
-            list.forEach((p, idx) => {
+            scored.forEach((p, idx) => {
                 const pos = idx + 1;
                 const isMe = p.tg_id === currentAccId;
                 const vipBadge = p.status === "VIP" ? `<span style="color:var(--gold); font-size:10px; font-weight:bold;">[VIP]</span>` : "";
@@ -1003,11 +1129,29 @@
                                 <span style="font-size:11px; color:var(--muted);">${p.squad}</span>
                             </div>
                         </div>
-                        <div class="rank-pts">${p.rating} очк.</div>
+                        <div class="rank-pts">${p.viewPts} очк.</div>
                     </div>
                 `;
             });
         }
+        function formatRegOpenDate(isoStr) {
+            if (!isoStr) return "";
+            const d = new Date(isoStr);
+            if (isNaN(d.getTime())) return isoStr;
+            const dd = String(d.getDate()).padStart(2, '0');
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const hh = String(d.getHours()).padStart(2, '0');
+            const min = String(d.getMinutes()).padStart(2, '0');
+            return `${dd}.${mm} в ${hh}:${min}`;
+        }
+
+        function isRegOpened(t) {
+            if (!t.reg_open_at) return true;
+            const openMs = new Date(t.reg_open_at).getTime();
+            if (isNaN(openMs)) return true;
+            return Date.now() >= openMs;
+        }
+
         function switchTournListMode(mode, el) {
             currentTournMode = mode;
             el.parentElement.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
@@ -1021,7 +1165,7 @@
                 const next = activeList.slice().shift();
                 document.getElementById('home-tourn-title').innerText = next.title;
                 document.getElementById('home-tourn-date').innerText = next.date_time;
-                document.getElementById('home-tourn-sub').innerText = `Взнос: ${next.buyin} • Записано: ${next.players.length}/${next.max_players}`;
+                document.getElementById('home-tourn-sub').innerText = `Взнос: ${next.buyin}${next.stack ? ' • Стек: ' + next.stack : ''} • Мест: ${next.players.length}/${next.max_players}`;
             } else {
                 document.getElementById('home-tourn-title').innerText = "Нет запланированных игр";
                 document.getElementById('home-tourn-date').innerText = "—";
@@ -1038,26 +1182,53 @@
             container.innerHTML = "";
             filtered.forEach(t => {
                 const idx = t.players.findIndex(p => String(p.tg_id) === currentAccId);
-                let badge = `<span style="color:var(--gold); font-size:11px; font-weight:700;">${t.players.length}/${t.max_players} МЕСТ</span>`;
-                if (idx !== -1) {
-                    badge = idx < t.max_players
-                        ? `<span style="color:var(--green); font-size:11px; font-weight:800;">В ИГРЕ (#${idx + 1})</span>`
-                        : `<span style="color:var(--gold); font-size:11px; font-weight:800;">ОЧЕРЕДЬ #${idx - t.max_players + 1}</span>`;
+                const opened = isRegOpened(t);
+                const isFull = t.players.length >= t.max_players;
+                const tJson = JSON.stringify(t).replace(/'/g, "&#39;");
+
+                let chipHtml = `<span class="tourn-status-chip">Регистрация открыта</span>`;
+                let cardBtnHtml = `<button class="btn" onclick="event.stopPropagation(); joinTournament('${t.id}')">Зарегистрироваться</button>`;
+
+                if (t.status !== "ACTIVE") {
+                    chipHtml = `<span class="tourn-status-chip closed">Турнир завершён</span>`;
+                    cardBtnHtml = `<button class="btn btn-outline" disabled>В архиве</button>`;
+                } else if (idx !== -1) {
+                    const seatTxt = idx < t.max_players ? `Вы в игре (место #${idx + 1})` : `Вы в очереди (#${idx - t.max_players + 1})`;
+                    chipHtml = `<span class="tourn-status-chip">${seatTxt}</span>`;
+                    cardBtnHtml = `<button class="btn btn-red" onclick="event.stopPropagation(); leaveTournament('${t.id}')">Отменить запись</button>`;
+                } else if (!opened) {
+                    const openStr = formatRegOpenDate(t.reg_open_at);
+                    chipHtml = `<span class="tourn-status-chip wait">Откроется ${openStr}</span>`;
+                    cardBtnHtml = `<button class="btn btn-outline" disabled>Регистрация откроется ${openStr}</button>`;
+                } else if (isFull) {
+                    chipHtml = `<span class="tourn-status-chip wait">Основной стол заполнен</span>`;
+                    cardBtnHtml = `<button class="btn btn-gold" onclick="event.stopPropagation(); joinTournament('${t.id}')">Зарегистрироваться в очередь</button>`;
                 }
 
                 container.innerHTML += `
-                    <div class="card ${t.status === 'ACTIVE' ? 'card-gold' : ''}" style="cursor:pointer;" onclick='openTournModal(${JSON.stringify(t).replace(/'/g, "&#39;")})'>
-                        <div class="card-title" style="margin-bottom:6px;">
-                            <span>${t.title}</span>
-                            ${badge}
+                    <div class="big-tourn-card ${t.status === 'ACTIVE' ? 'active-border' : ''}" onclick='openTournModal(${tJson})'>
+                        <div class="tourn-banner">
+                            <div class="tourn-banner-kicker">X CLUB TOURNAMENT</div>
+                            <div class="tourn-banner-main">${t.title}</div>
+                            <div class="tourn-seats-pill">
+                                <div class="tourn-seats-num">${t.players.length}/${t.max_players}</div>
+                                <div class="tourn-seats-lbl">записей</div>
+                            </div>
                         </div>
-                        <div style="font-size:12px; color:var(--green); margin-bottom:4px;">Дата: ${t.date_time}</div>
-                        <div style="font-size:12px; color:var(--muted);">Взнос: ${t.buyin}</div>
+                        <div class="tourn-body">
+                            ${chipHtml}
+                            <div style="font-size:15px; font-weight:800; color:#fff; margin-bottom:4px;">${t.date_time}</div>
+                            <div class="tourn-meta-box">
+                                <div><b>Взнос:</b> ${t.buyin || 'Не указан'}</div>
+                                <div><b>Стартовый стек:</b> ${t.stack || 'Не указан'}</div>
+                                <div style="color:var(--muted); font-size:11px; margin-top:4px;">Нажмите на карточку, чтобы открыть состав стола и блайнды</div>
+                            </div>
+                            ${cardBtnHtml}
+                        </div>
                     </div>
                 `;
             });
         }
-
         function openTournModal(t) {
             document.getElementById('td-title').innerText = t.title;
             document.getElementById('td-date').innerText = "Дата и время: " + t.date_time;
@@ -1078,7 +1249,8 @@
                 : "";
 
             document.getElementById('td-tab-format').innerHTML = `
-                <b>Взнос / Вход:</b> ${t.buyin}<br>
+                <b>Взнос / Вход:</b> ${t.buyin || 'Не указан'}<br>
+                <b>Стартовый стек:</b> ${t.stack || 'Не указан'}<br>
                 <b>Основной стол:</b> ${mainPlayers.length} из ${t.max_players} мест<br><br>
                 <b>Основной состав:</b><br>
                 <div style="background:var(--card-light); padding:10px; border-radius:10px; margin-top:6px;">${mainHtml}</div>
@@ -1087,15 +1259,18 @@
 
             const actionWrap = document.getElementById('td-action-wrap');
             const isJoined = t.players.some(p => String(p.tg_id) === currentAccId);
+            const opened = isRegOpened(t);
 
             if (t.status !== "ACTIVE") {
                 actionWrap.innerHTML = `<div style="text-align:center; color:var(--muted); font-size:12px;">Турнир завершён и перенесён в архив.</div>`;
             } else if (isJoined) {
                 actionWrap.innerHTML = `<button class="btn btn-red" onclick="leaveTournament('${t.id}')">Отменить запись на турнир</button>`;
+            } else if (!opened) {
+                actionWrap.innerHTML = `<button class="btn btn-outline" disabled>Регистрация откроется ${formatRegOpenDate(t.reg_open_at)}</button>`;
             } else if (t.players.length >= t.max_players) {
-                actionWrap.innerHTML = `<button class="btn btn-gold" onclick="joinTournament('${t.id}')">Встать в очередь (лист ожидания)</button>`;
+                actionWrap.innerHTML = `<button class="btn btn-gold" onclick="joinTournament('${t.id}')">Зарегистрироваться в очередь</button>`;
             } else {
-                actionWrap.innerHTML = `<button class="btn btn-gold" onclick="joinTournament('${t.id}')">Записаться на турнир</button>`;
+                actionWrap.innerHTML = `<button class="btn" onclick="joinTournament('${t.id}')">Зарегистрироваться</button>`;
             }
 
             switchTournDetailTab('desc', document.querySelector('#tourn-detail-overlay .sub-tab'));
@@ -1123,18 +1298,18 @@
                 loadData();
             }, 1500);
         }
+
         async function leaveTournament(tId) {
             if (!confirm("Точно отменить вашу запись на этот турнир?")) return;
             closeTournModal();
-                document.getElementById('loader').classList.add('show');
-                    try {
-                        await fetch(`${SCRIPT_URL}?action=leave_tournament&acc_id=${currentAccId}&t_id=${tId}`, { mode: "no-cors" });
-                        } catch (e) {}
-                    setTimeout(() => {
+            document.getElementById('loader').classList.add('show');
+            try {
+                await fetch(`${SCRIPT_URL}?action=leave_tournament&acc_id=${currentAccId}&t_id=${tId}`, { mode: "no-cors" });
+            } catch (e) {}
+            setTimeout(() => {
                 loadData();
             }, 1500);
         }
-
         function closeVipModal() {
             localStorage.setItem('vip_seen_' + currentAccId, 'true');
             document.getElementById('vip-overlay').classList.remove('show');
@@ -1201,7 +1376,7 @@
                             <b>${t.title}</b>
                             <span style="font-size:11px; color:${isAct ? 'var(--green)' : 'var(--muted)'};">${isAct ? 'АКТИВЕН' : 'АРХИВ'}</span>
                         </div>
-                        <div style="font-size:12px; color:var(--muted); margin:4px 0;">${t.date_time} • Записано: ${t.players.length}/${t.max_players}</div>
+                        <div style="font-size:12px; color:var(--muted); margin:4px 0;">${t.date_time} • Стек: ${t.stack || '—'} • Записано: ${t.players.length}/${t.max_players}</div>
                         <div>
                             ${isAct ? `<button class="btn btn-sm btn-outline" onclick="archiveTournament('${t.id}')">В архив</button>` : ''}
                             <button class="btn btn-sm btn-red" onclick="deleteTournament('${t.id}')">Удалить</button>
@@ -1211,11 +1386,36 @@
             });
         }
 
+        function renderAdminSeasons() {
+            const box = document.getElementById('admin-seasons-list');
+            if (!box || !appData) return;
+            const seasons = appData.seasons_list || ["3 Пионер 2027"];
+            box.innerHTML = `<div style="font-size:12px; color:var(--muted); margin-bottom:6px;">Активные площадки и сезоны:</div>`;
+            seasons.forEach(s => {
+                box.innerHTML += `<div class="list-item"><b>${s}</b><span style="font-size:11px; color:var(--green);">Активна</span></div>`;
+            });
+        }
+
+        async function addNewSeason() {
+            const name = document.getElementById('new-season-name').value.trim();
+            if (!name) return tg.showAlert("Введи название площадки или сезона!");
+            document.getElementById('loader').classList.add('show');
+            try {
+                await fetch(`${SCRIPT_URL}?action=add_season&acc_id=${currentAccId}&season=${encodeURIComponent(name)}`, { mode: "no-cors" });
+            } catch (e) {}
+            document.getElementById('new-season-name').value = "";
+            setTimeout(() => {
+                loadData();
+            }, 1500);
+        }
+
         async function createTournament() {
             const title = document.getElementById('new-t-title').value.trim();
             const date_time = document.getElementById('new-t-date').value.trim();
             const buyin = document.getElementById('new-t-buyin').value.trim();
+            const stack = document.getElementById('new-t-stack').value.trim();
             const max_players = document.getElementById('new-t-max').value.trim() || "10";
+            const reg_open_at = document.getElementById('new-t-reg-open').value.trim();
             const description = document.getElementById('new-t-desc').value.trim();
             const blinds = document.getElementById('new-t-blinds').value.trim();
 
@@ -1223,7 +1423,7 @@
 
             document.getElementById('loader').classList.add('show');
             try {
-                const url = `${SCRIPT_URL}?action=add_tournament&acc_id=${currentAccId}&title=${encodeURIComponent(title)}&date_time=${encodeURIComponent(date_time)}&buyin=${encodeURIComponent(buyin)}&max_players=${encodeURIComponent(max_players)}&description=${encodeURIComponent(description)}&blinds=${encodeURIComponent(blinds)}`;
+                const url = `${SCRIPT_URL}?action=add_tournament&acc_id=${currentAccId}&title=${encodeURIComponent(title)}&date_time=${encodeURIComponent(date_time)}&buyin=${encodeURIComponent(buyin)}&stack=${encodeURIComponent(stack)}&max_players=${encodeURIComponent(max_players)}&reg_open_at=${encodeURIComponent(reg_open_at)}&description=${encodeURIComponent(description)}&blinds=${encodeURIComponent(blinds)}`;
                 await fetch(url, { mode: "no-cors" });
             } catch (e) {}
 
@@ -1231,7 +1431,6 @@
                 loadData();
             }, 1500);
         }
-
         async function archiveTournament(tId) {
             if (!confirm("Перенести этот турнир в архив?")) return;
             document.getElementById('loader').classList.add('show');
@@ -1253,10 +1452,11 @@
                 loadData();
             }, 1500);
         }
-        async function adminUpdate(targetId, field, val, reason = "", hours = 72) {
+
+        async function adminUpdate(targetId, field, val, reason = "", hours = 72, season = "ALL") {
             document.getElementById('loader').classList.add('show');
             try {
-                await fetch(`${SCRIPT_URL}?action=admin_update&acc_id=${currentAccId}&target_id=${targetId}&field=${field}&val=${encodeURIComponent(val)}&reason=${encodeURIComponent(reason)}&hours=${hours}`, { mode: "no-cors" });
+                await fetch(`${SCRIPT_URL}?action=admin_update&acc_id=${currentAccId}&target_id=${targetId}&field=${field}&val=${encodeURIComponent(val)}&reason=${encodeURIComponent(reason)}&hours=${hours}&season=${encodeURIComponent(season)}`, { mode: "no-cors" });
             } catch (e) {}
             setTimeout(() => {
                 loadData();
@@ -1273,8 +1473,15 @@
         }
 
         function adminRating(id, current) {
-            const val = prompt("Введите новое количество очков рейтинга:", current);
-            if (val !== null) adminUpdate(id, "rating", val);
+            const seasons = (appData && appData.seasons_list) ? appData.seasons_list : ["3 Пионер 2027"];
+            const defaultSeason = seasons[seasons.length - 1] || "ALL";
+            const season = prompt(`Укажи площадку/сезон для начисления (${seasons.join(", ")}) или ALL для общего:`, defaultSeason);
+            if (season === null) return;
+            const cleanSeason = season.trim() || "ALL";
+            const playerObj = (appData && appData.allPlayers) ? appData.allPlayers.find(x => String(x.tg_id) === String(id)) : null;
+            const curSeasonPts = (cleanSeason !== "ALL" && playerObj && playerObj.seasons) ? (playerObj.seasons[cleanSeason] || 0) : current;
+            const val = prompt(`Новое количество очков в зачёте «${cleanSeason}»:`, curSeasonPts);
+            if (val !== null) adminUpdate(id, "rating", val, "", 0, cleanSeason);
         }
 
         function adminTag(id, current) {
@@ -1298,7 +1505,7 @@
             if (isBan) {
                 adminUpdate(id, "ban", "НЕТ", "");
             } else {
-                const reason = prompt("Укажите причину блокировки (" + RULE_REFS.p51 + "):", "Нарушение правил стола");
+                const reason = prompt("Укажите причину блокировки (" + RULE_REFS.p162 + "):", "Нарушение правил стола");
                 if (reason !== null) adminUpdate(id, "ban", "ДА", reason);
             }
         }
