@@ -1441,6 +1441,8 @@
             const stack = document.getElementById('new-t-stack').value.trim();
             const max_players = document.getElementById('new-t-max').value.trim() || "10";
             const reg_open_at = document.getElementById('new-t-reg-open').value.trim();
+            const start_ts = document.getElementById('new-t-start-ts').value.trim();
+            const notify_all = document.getElementById('new-t-notify').checked ? "1" : "0";
             const description = document.getElementById('new-t-desc').value.trim();
             const blinds = document.getElementById('new-t-blinds').value.trim();
 
@@ -1448,7 +1450,8 @@
 
             document.getElementById('loader').classList.add('show');
             try {
-                const url = `${SCRIPT_URL}?action=add_tournament&acc_id=${currentAccId}&title=${encodeURIComponent(title)}&date_time=${encodeURIComponent(date_time)}&buyin=${encodeURIComponent(buyin)}&stack=${encodeURIComponent(stack)}&max_players=${encodeURIComponent(max_players)}&reg_open_at=${encodeURIComponent(reg_open_at)}&description=${encodeURIComponent(description)}&blinds=${encodeURIComponent(blinds)}`;
+                const url = `${SCRIPT_URL}?action=add_tournament&acc_id=${currentAccId}&title=${encodeURIComponent(title)}&date_time=${encodeURIComponent(date_time)}&buyin=${encodeURIComponent(buyin)}&stack=${encodeURIComponent(stack)}&max_players=${encodeURIComponent(max_players)}&reg_open_at=${encodeURIComponent(reg_open_at)}&description=${encodeURIComponent(description)}&blinds=${encodeURIComponent(blinds)}`&start_ts=${encodeURIComponent(start_ts)}&notify_all=${notify_all}
+;
                 await fetch(url, { mode: "no-cors" });
             } catch (e) {}
 
@@ -1549,6 +1552,22 @@
             } else {
                 window.open(url, '_blank');
             }
+        }
+        async function sendBotBroadcast() {
+            const target = document.getElementById('bc-target').value;
+            const text = document.getElementById('bc-text').value.trim();
+            if (!text) return tg.showAlert("Напиши текст сообщения!");
+            if (!confirm(target === "ALL" ? "Отправить это сообщение ВСЕМ игрокам?" : "Отправить личное сообщение выбранному игроку?")) return;
+
+            document.getElementById('loader').classList.add('show');
+            try {
+                await fetch(`${SCRIPT_URL}?action=broadcast_msg&acc_id=${currentAccId}&target=${encodeURIComponent(target)}&text=${encodeURIComponent(text)}`, { mode: "no-cors" });
+            } catch (e) {}
+            document.getElementById('bc-text').value = "";
+            setTimeout(() => {
+                document.getElementById('loader').classList.remove('show');
+                tg.showAlert("Сообщение отправлено!");
+            }, 1200);
         }
 
         loadData();
