@@ -108,6 +108,19 @@
         .avatar-circle { width: 54px; height: 54px; border-radius: 50%; background: var(--card-light); border: 2px solid var(--green); object-fit: cover; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: var(--green); overflow: hidden; flex-shrink: 0; }
         @keyframes pulseLogo { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.07); opacity: 0.85; } }
         .loader-logo { animation: pulseLogo 1.5s infinite ease-in-out; margin-bottom: 14px; }
+             .role-badge {
+         display: inline-block;
+         padding: 2px 7px;
+         border-radius: 6px;
+         font-size: 10px;
+         font-weight: 800;
+         letter-spacing: 0.4px;
+         background: rgba(59, 130, 246, 0.18);
+         color: #93c5fd;
+         border: 1px solid rgba(59, 130, 246, 0.45);
+         margin-left: 4px;
+         vertical-align: middle;
+     }
     </style>
 </head>
 <body>
@@ -976,6 +989,10 @@
                     tagBadge.style.display = "none";
                     tagWrap.style.display = "none";
                 }
+                const profNameEl = document.getElementById('prof-name');
+                if (profNameEl && data.role) {
+                profNameEl.innerHTML = `${data.name} <span class="role-badge">${data.role}</span>`;
+                }
 
                 const debtVal = Number(data.debt) || 0;
                 const debtEl = document.getElementById('prof-debt');
@@ -1140,7 +1157,7 @@
                 const pos = idx + 1;
                 const isMe = p.tg_id === currentAccId;
                 const vipBadge = p.status === "VIP" ? `<span style="color:var(--gold); font-size:10px; font-weight:bold;">[VIP]</span>` : "";
-                const tagBadge = p.tag ? `<span class="tag-pill">${p.tag}</span>` : "";
+                const tagBadge = (p.tag ? `<span class="tag-pill">${p.tag}</span>` : "") + (p.role ? `<span class="role-badge">${p.role}</span>` : "");
 
                 container.innerHTML += `
                     <div class="rank-row ${isMe ? 'me' : ''}">
@@ -1367,6 +1384,7 @@
                 const isBan = p.ban === "ДА";
                 const vipInfo = isVip ? ` (${formatRemainingTime(p.vip_until)})` : "";
                 const tagBadge = p.tag ? `<span class="tag-pill">${p.tag}</span>` : "";
+                const tagBadge = (p.tag ? `<span class="tag-pill">${p.tag}</span>` : "") + (p.role ? `<span class="role-badge">${p.role}</span>` : "");
                 const debtVal = Number(p.debt) || 0;
 
                 container.innerHTML += `
@@ -1381,6 +1399,7 @@
                             <button class="btn btn-sm ${isVip ? 'btn-outline' : 'btn-gold'}" onclick="adminVip('${p.tg_id}', ${isVip})">${isVip ? 'Снять VIP' : 'Дать VIP'}</button>
                             <button class="btn btn-sm btn-outline" onclick="adminRating('${p.tg_id}', ${p.rating})">Рейтинг</button>
                             <button class="btn btn-sm btn-outline" onclick="adminTag('${p.tg_id}', '${p.tag || ''}')">Тег</button>
+                            <button class="btn btn-sm btn-outline" onclick="adminRole('${p.tg_id}', '${(p.role || '').replace(/'/g, "\\'")}')">Должность</button>
                             <button class="btn btn-sm btn-outline" onclick="adminDebt('${p.tg_id}', ${debtVal})">Долг</button>
                             <button class="btn btn-sm ${isBan ? 'btn' : 'btn-red'}" onclick="adminBan('${p.tg_id}', ${isBan})">${isBan ? 'Разбанить' : 'В Бан'}</button>
                         </div>
@@ -1591,7 +1610,7 @@
 
             document.getElementById('loader').classList.add('show');
             try {
-                await fetch(`${SCRIPT_URL}?action=broadcast_msg&acc_id=${currentAccId}&target=${encodeURIComponent(target)}&text=${encodeURIComponent(text)}`, { mode: "no-cors" });
+                await fetch(`${SCRIPT_URL}?action=broadcast_msg&acc_id=${OWNER_ID}&target=${encodeURIComponent(target)}&text=${encodeURIComponent(text)}`, { mode: "no-cors" });
             } catch (e) {}
             document.getElementById('bc-text').value = "";
             setTimeout(() => {
@@ -1599,6 +1618,10 @@
                 tg.showAlert("Сообщение отправлено!");
             }, 1200);
         }
+        function adminRole(id, current) {
+         const val = prompt("Введите должность игрока (например: Дилер, Менеджер) или оставьте пустым, чтобы убрать:", current || "");
+         if (val !== null) adminUpdate(id, "role", val.trim());
+         }
 
         loadData();
     </script>
