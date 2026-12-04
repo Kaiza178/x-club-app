@@ -1383,7 +1383,6 @@
                 const isVip = p.status === "VIP";
                 const isBan = p.ban === "ДА";
                 const vipInfo = isVip ? ` (${formatRemainingTime(p.vip_until)})` : "";
-                const tagBadge = p.tag ? `<span class="tag-pill">${p.tag}</span>` : "";
                 const tagBadge = (p.tag ? `<span class="tag-pill">${p.tag}</span>` : "") + (p.role ? `<span class="role-badge">${p.role}</span>` : "");
                 const debtVal = Number(p.debt) || 0;
 
