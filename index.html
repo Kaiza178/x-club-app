@@ -1086,6 +1086,7 @@
             const strip = document.getElementById('rating-seasons-strip');
             if (!strip || !appData) return;
             const seasons = appData.seasons_list || ["3 Пионер 2027"];
+            const stopped = appData.stopped_seasons || [];
             let html = `
                 <div class="season-pill ${currentSeason === 'ALL' ? 'active' : ''}" onclick="selectSeason('ALL')">
                     <div class="season-pill-title">За всё время</div>
@@ -1093,15 +1094,17 @@
                 </div>
             `;
             seasons.forEach(s => {
+                const isStopped = stopped.indexOf(s) !== -1;
                 html += `
                     <div class="season-pill ${currentSeason === s ? 'active' : ''}" onclick="selectSeason('${s.replace(/'/g, "\\'")}')">
                         <div class="season-pill-title">${s}</div>
-                        <div class="season-pill-sub">Площадка / Сезон</div>
+                        <div class="season-pill-sub" style="color:${isStopped ? 'var(--red)' : 'var(--muted)'};">${isStopped ? 'Сезон остановлен' : 'Площадка / Сезон'}</div>
                     </div>
                 `;
             });
             strip.innerHTML = html;
         }
+
 
         function selectSeason(s) {
             currentSeason = s;
@@ -1415,11 +1418,32 @@
             const box = document.getElementById('admin-seasons-list');
             if (!box || !appData) return;
             const seasons = appData.seasons_list || ["3 Пионер 2027"];
+            const stopped = appData.stopped_seasons || [];
             box.innerHTML = `<div style="font-size:12px; color:var(--muted); margin-bottom:6px;">Активные площадки и сезоны:</div>`;
             seasons.forEach(s => {
-                box.innerHTML += `<div class="list-item"><b>${s}</b><span style="font-size:11px; color:var(--green);">Активна</span></div>`;
+                const isStopped = stopped.indexOf(s) !== -1;
+                box.innerHTML += `
+                    <div class="list-item">
+                        <div>
+                            <b>${s}</b><br>
+                            <span style="font-size:11px; color:${isStopped ? 'var(--red)' : 'var(--green)'};">${isStopped ? 'Остановлен (начисление закрыто)' : 'Активен'}</span>
+                        </div>
+                        <button class="btn btn-sm ${isStopped ? '' : 'btn-red'}" onclick="toggleSeason('${s.replace(/'/g, "\\'")}')">${isStopped ? 'Возобновить' : 'Остановить'}</button>
+                    </div>
+                `;
             });
         }
+
+        async function toggleSeason(seasonName) {
+            document.getElementById('loader').classList.add('show');
+            try {
+                await fetch(`${SCRIPT_URL}?action=toggle_season&acc_id=${currentAccId}&season=${encodeURIComponent(seasonName)}`, { mode: "no-cors" });
+            } catch (e) {}
+            setTimeout(() => {
+                loadData();
+            }, 1500);
+        }
+
 
         async function addNewSeason() {
             const name = document.getElementById('new-season-name').value.trim();
@@ -1502,15 +1526,21 @@
 
         function adminRating(id, current) {
             const seasons = (appData && appData.seasons_list) ? appData.seasons_list : ["3 Пионер 2027"];
-            const defaultSeason = seasons[seasons.length - 1] || "ALL";
-            const season = prompt(`Укажи площадку/сезон для начисления (${seasons.join(", ")}) или ALL для общего:`, defaultSeason);
+            const stopped = (appData && appData.stopped_seasons) ? appData.stopped_seasons : [];
+            const activeSeasons = seasons.filter(s => stopped.indexOf(s) === -1);
+            const defaultSeason = activeSeasons[activeSeasons.length - 1] || "ALL";
+            const season = prompt(`Укажи активную площадку/сезон (${activeSeasons.join(", ")}) или ALL для общего:`, defaultSeason);
             if (season === null) return;
             const cleanSeason = season.trim() || "ALL";
+            if (stopped.indexOf(cleanSeason) !== -1) {
+                return tg.showAlert(`Сезон «${cleanSeason}» остановлен! Сначала возобнови его в разделе «Площадки».`);
+            }
             const playerObj = (appData && appData.allPlayers) ? appData.allPlayers.find(x => String(x.tg_id) === String(id)) : null;
             const curSeasonPts = (cleanSeason !== "ALL" && playerObj && playerObj.seasons) ? (playerObj.seasons[cleanSeason] || 0) : current;
-            const val = prompt(`Новое количество очков в зачёте «${cleanSeason}»:`, curSeasonPts);
+            const val = prompt(`Новое количество очков в зачёте «${cleanSeason}» (в ALL прибавится автоматически):`, curSeasonPts);
             if (val !== null) adminUpdate(id, "rating", val, "", 0, cleanSeason);
         }
+
 
         function adminTag(id, current) {
             const tag = prompt("Введите тег (оставьте пустым, чтобы снять тег):", current);
