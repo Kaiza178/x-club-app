@@ -106,9 +106,85 @@
         .dur-btn.selected { border-color: var(--green); background: rgba(0, 210, 106, 0.1); }
 
         .avatar-circle { width: 54px; height: 54px; border-radius: 50%; background: var(--card-light); border: 2px solid var(--green); object-fit: cover; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: var(--green); overflow: hidden; flex-shrink: 0; }
-        @keyframes pulseLogo { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.07); opacity: 0.85; } }
-        .loader-logo { animation: pulseLogo 1.5s infinite ease-in-out; margin-bottom: 14px; }
-             .role-badge {
+                .loader-logo {
+            width: 84px;
+            height: 84px;
+            background: #000000;
+            border: 2px solid rgba(255, 255, 255, 0.28);
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            will-change: transform, opacity, filter;
+            animation: xFlyIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards,
+                       xPulseAndSpin 4.4s ease-in-out 0.75s infinite;
+        }
+
+        @keyframes xFlyIn {
+            0% {
+                opacity: 0;
+                transform: scale(5.5) translateZ(0);
+                filter: blur(8px);
+            }
+            60% {
+                opacity: 1;
+                filter: blur(0px);
+            }
+            82% {
+                transform: scale(0.94);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                filter: blur(0px);
+            }
+        }
+
+        @keyframes xPulseAndSpin {
+            0% {
+                transform: scale(1) rotate(0deg);
+                box-shadow: 0 0 22px rgba(245, 185, 66, 0.18), 0 8px 25px rgba(0, 0, 0, 0.8);
+                border-color: rgba(255, 255, 255, 0.28);
+            }
+            15% {
+                transform: scale(1.07) rotate(0deg);
+                box-shadow: 0 0 36px rgba(245, 185, 66, 0.4), 0 12px 30px rgba(0, 0, 0, 0.9);
+                border-color: rgba(245, 185, 66, 0.6);
+            }
+            30% {
+                transform: scale(1) rotate(0deg);
+                box-shadow: 0 0 22px rgba(245, 185, 66, 0.18), 0 8px 25px rgba(0, 0, 0, 0.8);
+                border-color: rgba(255, 255, 255, 0.28);
+            }
+            45% {
+                transform: scale(1.07) rotate(0deg);
+                box-shadow: 0 0 36px rgba(245, 185, 66, 0.4), 0 12px 30px rgba(0, 0, 0, 0.9);
+                border-color: rgba(245, 185, 66, 0.6);
+            }
+            60% {
+                transform: scale(1) rotate(0deg);
+                box-shadow: 0 0 22px rgba(245, 185, 66, 0.18), 0 8px 25px rgba(0, 0, 0, 0.8);
+                border-color: rgba(255, 255, 255, 0.28);
+            }
+            72% {
+                transform: scale(0.9) rotate(-16deg);
+                box-shadow: 0 0 30px rgba(245, 185, 66, 0.55), 0 6px 20px rgba(0, 0, 0, 0.9);
+                border-color: var(--gold);
+            }
+            92% {
+                transform: scale(1.05) rotate(368deg);
+                box-shadow: 0 0 46px rgba(245, 185, 66, 0.7), 0 14px 34px rgba(0, 0, 0, 0.95);
+                border-color: var(--gold);
+            }
+            100% {
+                transform: scale(1) rotate(360deg);
+                box-shadow: 0 0 22px rgba(245, 185, 66, 0.18), 0 8px 25px rgba(0, 0, 0, 0.8);
+                border-color: rgba(255, 255, 255, 0.28);
+            }
+        }
+
+         .role-badge {
          display: inline-block;
          padding: 2px 7px;
          border-radius: 6px;
